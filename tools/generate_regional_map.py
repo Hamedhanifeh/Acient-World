@@ -155,6 +155,9 @@ def ensure_clean_dirs() -> None:
     for path in (STATES, COUNTRY_HISTORY, UNITS, STRATEGIC):
         for file in path.glob("*.txt"):
             file.unlink()
+    for path in (FLAGS, FLAGS / "medium", FLAGS / "small"):
+        for file in path.glob("*.tga"):
+            file.unlink()
 
 
 def draw_land() -> np.ndarray:
