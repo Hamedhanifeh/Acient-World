@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""Cross-platform static validator for Ancient World Lite."""
+
+from __future__ import annotations
+
+import json
+import re
+import struct
+import sys
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+MOD = ROOT / "mod" / "Ancient_World_Lite"
+OUTER_DESCRIPTOR = ROOT / "mod" / "Ancient_World_Lite.mod"
+COMPATIBILITY = ROOT / "references" / "compatibility.json"
+
+
+def structural_balance(text: str) -> tuple[int, int, bool]:
+    braces_open = 0
+    braces_close = 0
+    in_string = False
+    escaped = False
+    for raw_line in text.splitlines():
+        line = raw_line
+        if not in_string and "#" in line:
+            line = line.split("#", 1)[0]
+        for char in line:
+            if escaped:
+                escaped = False
+                continue
+            if char == "\\" and in_string:
+                escaped = True
+                continue
+            if char == '"':
+                in_string = not in_string
+            elif not in_string and char == "{":
+                braces_open += 1
+            elif not in_string and char == "}":
+                braces_close += 1
+    return braces_open, braces_close, in_string
+
+
+def descriptor_value(text: str, key: str) -> str | None:
+    match = re.search(rf'(?m)^{re.escape(key)}="([^"]+)"', text)
+    return match.group(1) if match else None
+
+
+def direct_block_keys(text: str) -> list[str]:
+    """Return assignments that open blocks directly inside the file's root block."""
+    depth = 0
+    keys: list[str] = []
+    for raw_line in text.splitlines():
+        line = raw_line.split("#", 1)[0]
+        if depth == 1:
+            match = re.match(r"\s*([A-Za-z0-9_]+)\s*=\s*\{", line)
+            if match:
+                keys.append(match.group(1))
+        depth += line.count("{") - line.count("}")
+    return keys
+
+
+def main() -> int:
+    issues: list[str] = []
+
+    if not MOD.is_dir():
+        print(f"FAIL: missing canonical source directory: {MOD}")
+        return 1
+    if not OUTER_DESCRIPTOR.is_file():
+        print(f"FAIL: missing launcher descriptor: {OUTER_DESCRIPTOR}")
+        return 1
+
+    compatibility = json.loads(COMPATIBILITY.read_text(encoding="utf-8"))
+    descriptor = (MOD / "descriptor.mod").read_text(encoding="utf-8-sig")
+    outer = OUTER_DESCRIPTOR.read_text(encoding="utf-8-sig")
+    version = descriptor_value(descriptor, "version")
+    outer_version = descriptor_value(outer, "version")
+    supported = descriptor_value(descriptor, "supported_version")
+    outer_supported = descriptor_value(outer, "supported_version")
+
+    if version != outer_version:
+        issues.append(f"descriptor version mismatch: {version!r} != {outer_version!r}")
+    if version != compatibility["mod_version"]:
+        issues.append("descriptor version does not match compatibility.json")
+    if supported != compatibility["supported_version"] or supported != outer_supported:
+        issues.append("supported_version mismatch")
+    if 'path="mod/Ancient_World_Lite"' not in outer:
+        issues.append("outer descriptor has an unexpected launcher path")
+
+    text_suffixes = {".txt", ".gfx", ".mod", ".yml"}
+    for path in list(MOD.rglob("*")) + [OUTER_DESCRIPTOR]:
+        if path.is_file() and path.suffix.lower() in text_suffixes:
+            text = path.read_text(encoding="utf-8-sig", errors="replace")
+            opened, closed, in_string = structural_balance(text)
+            if opened != closed:
+                issues.append(f"brace mismatch in {path.relative_to(ROOT)}: {opened}/{closed}")
+            if in_string:
+                issues.append(f"unterminated quoted string in {path.relative_to(ROOT)}")
+
+    localisation_files = sorted((MOD / "localisation").rglob("*.yml"))
+    localisation_keys: dict[str, Path] = {}
+    for path in localisation_files:
+        raw = path.read_bytes()
+        if not raw.startswith(b"\xef\xbb\xbf"):
+            issues.append(f"localisation file lacks UTF-8 BOM: {path.relative_to(ROOT)}")
+        text = raw.decode("utf-8-sig")
+        for key in re.findall(r"(?m)^\s*([A-Za-z0-9_.-]+):", text):
+            if key == "l_english":
+                continue
+            if key in localisation_keys:
+                issues.append(f"duplicate localisation key: {key}")
+            localisation_keys[key] = path
+
+    focus_path = MOD / "common" / "national_focus" / "awl_focus_trees.txt"
+    focus_text = focus_path.read_text(encoding="utf-8-sig")
+    focus_ids = re.findall(
+        r"(?m)^\s*id\s*=\s*(awl_(?:per|gre)_[a-z0-9_]+)\s*$", focus_text
+    )
+    expected_focuses = compatibility["expected_focus_count"]
+    if len(focus_ids) != expected_focuses or len(set(focus_ids)) != expected_focuses:
+        issues.append(f"expected {expected_focuses} unique focuses, found {len(set(focus_ids))}")
+    for focus_id in focus_ids:
+        if focus_id not in localisation_keys or f"{focus_id}_desc" not in localisation_keys:
+            issues.append(f"missing focus localisation: {focus_id}")
+    for reference in re.findall(
+        r"focus\s*=\s*(awl_(?:per|gre)_[a-z0-9_]+)", focus_text
+    ):
+        if reference not in focus_ids:
+            issues.append(f"focus prerequisite refers to missing id: {reference}")
+
+    idea_text = (MOD / "common" / "ideas" / "awl_ideas.txt").read_text(
+        encoding="utf-8-sig"
+    )
+    idea_ids = set(re.findall(r"(?m)^\s{2,}(awl_[a-z0-9_]+)\s*=\s*\{", idea_text))
+    all_script_text = "\n".join(
+        path.read_text(encoding="utf-8-sig", errors="replace")
+        for path in MOD.rglob("*.txt")
+    )
+    for idea_ref in re.findall(r"add_ideas\s*=\s*(awl_[a-z0-9_]+)", all_script_text):
+        if idea_ref not in idea_ids:
+            issues.append(f"script refers to undefined idea: {idea_ref}")
+    for idea_id in idea_ids:
+        if idea_id not in localisation_keys or f"{idea_id}_desc" not in localisation_keys:
+            issues.append(f"missing idea localisation: {idea_id}")
+
+    event_text = (MOD / "events" / "awl_events.txt").read_text(encoding="utf-8-sig")
+    event_ids = re.findall(r"(?m)^\s*id\s*=\s*(awl\.\d+)\s*$", event_text)
+    if len(event_ids) != len(set(event_ids)):
+        issues.append("duplicate event id")
+    for event_id in event_ids:
+        for suffix in (".t", ".desc"):
+            if f"{event_id}{suffix}" not in localisation_keys:
+                issues.append(f"missing event localisation: {event_id}{suffix}")
+
+    equipment_dir = MOD / "common" / "units" / "equipment"
+    equipment_files = sorted(equipment_dir.glob("*.txt"))
+    equipment_objects: list[str] = []
+    for path in equipment_files:
+        text = path.read_text(encoding="utf-8-sig")
+        equipment_objects.extend(direct_block_keys(text))
+        if path.name in {"motorized.txt", "mechanized.txt", "artillery.txt"}:
+            for value in re.findall(r"fuel_consumption\s*=\s*([0-9.]+)", text):
+                if float(value) != 0:
+                    issues.append(f"non-zero ancient equipment fuel use in {path.name}: {value}")
+    expected_equipment = compatibility["expected_equipment_object_count"]
+    if len(equipment_objects) != expected_equipment:
+        issues.append(f"expected {expected_equipment} equipment objects, found {len(equipment_objects)}")
+
+    for filename, expected in compatibility["expected_portraits"].items():
+        path = MOD / "gfx" / "leaders" / "AWL" / filename
+        if not path.is_file():
+            issues.append(f"missing portrait: {filename}")
+            continue
+        raw = path.read_bytes()
+        if raw[:4] != b"DDS " or len(raw) < 128:
+            issues.append(f"invalid DDS portrait: {filename}")
+            continue
+        height = struct.unpack_from("<I", raw, 12)[0]
+        width = struct.unpack_from("<I", raw, 16)[0]
+        bits = struct.unpack_from("<I", raw, 88)[0]
+        actual = (width, height, bits)
+        wanted = (expected["width"], expected["height"], expected["bits_per_pixel"])
+        if actual != wanted:
+            issues.append(f"portrait format mismatch for {filename}: {actual} != {wanted}")
+
+    on_actions = (MOD / "common" / "on_actions" / "awl_on_actions.txt").read_text(
+        encoding="utf-8-sig"
+    )
+    for recurring in ("on_daily", "on_weekly", "on_monthly"):
+        if re.search(rf"(?m)^\s*{recurring}\s*=", on_actions):
+            issues.append(f"performance rule violated: {recurring} is present")
+
+    if issues:
+        print("ANCIENT_WORLD_LITE_VALIDATION=FAIL")
+        for issue in issues:
+            print(f"- {issue}")
+        return 1
+
+    size_bytes = sum(path.stat().st_size for path in MOD.rglob("*") if path.is_file())
+    print("ANCIENT_WORLD_LITE_VALIDATION=PASS")
+    print(f"version={version}")
+    print(f"files={sum(1 for path in MOD.rglob('*') if path.is_file())}")
+    print(f"focuses={len(focus_ids)}")
+    print(f"equipment_objects={len(equipment_objects)}")
+    print(f"mod_size_kib={size_bytes / 1024:.1f}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

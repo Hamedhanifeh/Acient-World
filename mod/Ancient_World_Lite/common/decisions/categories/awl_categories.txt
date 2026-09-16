@@ -1,0 +1,9 @@
+awl_ancient_warfare_category = {
+	icon = generic_war_preparation
+	priority = 100
+
+	visible = {
+		has_global_flag = awl_initialized
+	}
+}
+

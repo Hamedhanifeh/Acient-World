@@ -1,0 +1,11 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_portrait_awl_xerxes"
+		texturefile = "gfx/leaders/AWL/Portrait_Xerxes_I.dds"
+	}
+
+	spriteType = {
+		name = "GFX_portrait_awl_themistocles"
+		texturefile = "gfx/leaders/AWL/Portrait_Themistocles.dds"
+	}
+}

@@ -1,0 +1,82 @@
+awl_ancient_warfare_category = {
+	awl_muster_spear_levies = {
+		icon = generic_manpower
+		cost = 25
+		days_remove = 14
+		fire_only_once = no
+
+		visible = {
+			has_idea = awl_ancient_logistics
+		}
+
+		available = {
+			political_power > 24
+		}
+
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_0
+				amount = 500
+				producer = ROOT
+			}
+			army_experience = 2
+		}
+
+		ai_will_do = {
+			base = 0.25
+		}
+	}
+
+	awl_build_siege_engines = {
+		icon = generic_artillery
+		cost = 35
+		days_remove = 21
+		fire_only_once = no
+
+		visible = {
+			has_idea = awl_ancient_logistics
+		}
+
+		available = {
+			political_power > 34
+		}
+
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 24
+				producer = ROOT
+			}
+			army_experience = 3
+		}
+
+		ai_will_do = {
+			base = 0.15
+		}
+	}
+
+	awl_train_royal_guard = {
+		icon = generic_army_war_college
+		cost = 50
+		days_remove = 30
+		fire_only_once = no
+
+		visible = {
+			has_idea = awl_ancient_logistics
+		}
+
+		available = {
+			political_power > 49
+		}
+
+		complete_effect = {
+			add_war_support = 0.01
+			army_experience = 5
+		}
+
+		ai_will_do = {
+			base = 0.10
+		}
+	}
+}
+

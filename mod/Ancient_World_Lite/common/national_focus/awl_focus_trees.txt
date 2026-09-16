@@ -1,0 +1,216 @@
+focus_tree = {
+	id = awl_persian_focus
+	country = {
+		factor = 0
+		modifier = { add = 100 tag = PER }
+	}
+	default = no
+
+	focus = {
+		id = awl_per_great_king
+		icon = GFX_goal_generic_political_pressure
+		x = 5
+		y = 0
+		cost = 5
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = awl_per_royal_road
+		icon = GFX_goal_generic_construct_military
+		prerequisite = { focus = awl_per_great_king }
+		x = 3
+		y = 1
+		cost = 5
+		completion_reward = { add_ideas = awl_royal_road }
+	}
+
+	focus = {
+		id = awl_per_royal_workshops
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = awl_per_great_king }
+		x = 7
+		y = 1
+		cost = 5
+		completion_reward = {
+			add_offsite_building = { type = arms_factory level = 1 }
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 500 producer = ROOT }
+		}
+	}
+
+	focus = {
+		id = awl_per_muster_satrapies
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = awl_per_royal_road }
+		x = 2
+		y = 2
+		cost = 5
+		completion_reward = {
+			add_manpower = 30000
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = awl_per_immortals
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = awl_per_royal_workshops }
+		x = 6
+		y = 2
+		cost = 5
+		completion_reward = { add_ideas = awl_immortals }
+	}
+
+	focus = {
+		id = awl_per_phoenician_fleet
+		icon = GFX_goal_generic_navy_battleship
+		prerequisite = { focus = awl_per_royal_workshops }
+		x = 8
+		y = 2
+		cost = 5
+		completion_reward = {
+			add_ideas = awl_phoenician_fleet
+			navy_experience = 10
+		}
+	}
+
+	focus = {
+		id = awl_per_subdue_ionia
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = { focus = awl_per_muster_satrapies }
+		prerequisite = { focus = awl_per_immortals }
+		x = 4
+		y = 3
+		cost = 5
+		completion_reward = {
+			add_war_support = 0.05
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 750 producer = ROOT }
+		}
+	}
+
+	focus = {
+		id = awl_per_cross_hellespont
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = awl_per_subdue_ionia }
+		prerequisite = { focus = awl_per_phoenician_fleet }
+		x = 6
+		y = 4
+		cost = 7
+		completion_reward = {
+			create_wargoal = { type = annex_everything target = GRE }
+		}
+	}
+}
+
+focus_tree = {
+	id = awl_greek_focus
+	country = {
+		factor = 0
+		modifier = { add = 100 tag = GRE }
+	}
+	default = no
+
+	focus = {
+		id = awl_gre_call_assembly
+		icon = GFX_goal_generic_political_pressure
+		x = 5
+		y = 0
+		cost = 5
+		completion_reward = {
+			add_political_power = 75
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = awl_gre_hoplite_reform
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = awl_gre_call_assembly }
+		x = 3
+		y = 1
+		cost = 5
+		completion_reward = { add_ideas = awl_hoplite_reform }
+	}
+
+	focus = {
+		id = awl_gre_city_workshops
+		icon = GFX_goal_generic_construct_military
+		prerequisite = { focus = awl_gre_call_assembly }
+		x = 7
+		y = 1
+		cost = 5
+		completion_reward = {
+			add_offsite_building = { type = arms_factory level = 1 }
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 350 producer = ROOT }
+		}
+	}
+
+	focus = {
+		id = awl_gre_athenian_fleet
+		icon = GFX_goal_generic_navy_battleship
+		prerequisite = { focus = awl_gre_city_workshops }
+		x = 8
+		y = 2
+		cost = 5
+		completion_reward = {
+			add_ideas = awl_athenian_fleet
+			navy_experience = 10
+		}
+	}
+
+	focus = {
+		id = awl_gre_unite_city_states
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = awl_gre_hoplite_reform }
+		x = 2
+		y = 2
+		cost = 5
+		completion_reward = {
+			add_manpower = 18000
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = awl_gre_spartan_discipline
+		icon = GFX_goal_generic_army_artillery
+		prerequisite = { focus = awl_gre_hoplite_reform }
+		x = 5
+		y = 2
+		cost = 5
+		completion_reward = {
+			add_ideas = awl_spartan_discipline
+			army_experience = 10
+		}
+	}
+
+	focus = {
+		id = awl_gre_defend_hellas
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = awl_gre_unite_city_states }
+		prerequisite = { focus = awl_gre_spartan_discipline }
+		x = 4
+		y = 3
+		cost = 5
+		completion_reward = {
+			add_war_support = 0.10
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 500 producer = ROOT }
+		}
+	}
+
+	focus = {
+		id = awl_gre_liberate_ionia
+		icon = GFX_goal_generic_demand_territory
+		prerequisite = { focus = awl_gre_defend_hellas }
+		prerequisite = { focus = awl_gre_athenian_fleet }
+		x = 6
+		y = 4
+		cost = 7
+		completion_reward = {
+			create_wargoal = { type = annex_everything target = PER }
+		}
+	}
+}

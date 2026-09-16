@@ -1,0 +1,6 @@
+opinion_modifiers = {
+	awl_rival_civilizations = {
+		value = -50
+		decay = 0
+	}
+}

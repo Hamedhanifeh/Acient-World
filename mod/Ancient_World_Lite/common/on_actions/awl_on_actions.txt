@@ -1,0 +1,50 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = awl_initialized }
+				}
+
+				set_global_flag = awl_initialized
+
+				every_country = {
+					limit = {
+						exists = yes
+					}
+
+					add_ideas = awl_ancient_logistics
+
+					if = {
+						limit = {
+							is_ai = no
+						}
+						country_event = { id = awl.1 hours = 6 }
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					NOT = { has_global_flag = awl_v03_initialized }
+				}
+
+				set_global_flag = awl_v03_initialized
+
+				every_country = {
+					limit = { exists = yes }
+
+					if = {
+						limit = { tag = PER }
+						country_event = { id = awl.10 hours = 2 }
+					}
+
+					if = {
+						limit = { tag = GRE }
+						country_event = { id = awl.20 hours = 2 }
+					}
+				}
+			}
+		}
+	}
+}

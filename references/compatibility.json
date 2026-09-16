@@ -1,0 +1,28 @@
+{
+  "project": "Ancient World Lite",
+  "mod_version": "0.3.0",
+  "target_game": "Hearts of Iron IV",
+  "supported_version": "1.19.*",
+  "verified_local_build": "1.19.0.0.5a1c",
+  "verified_local_build_name": "Operation Postern",
+  "expected_focus_count": 16,
+  "expected_equipment_object_count": 37,
+  "expected_portraits": {
+    "Portrait_Xerxes_I.dds": {
+      "width": 156,
+      "height": 210,
+      "bits_per_pixel": 32
+    },
+    "Portrait_Themistocles.dds": {
+      "width": 156,
+      "height": 210,
+      "bits_per_pixel": 32
+    }
+  },
+  "local_only_operations": [
+    "Install into the Paradox user mod directory",
+    "Launch the installed HOI4 executable",
+    "Inspect fresh game logs",
+    "Perform an in-game visual and gameplay test"
+  ]
+}

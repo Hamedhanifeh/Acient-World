@@ -1,0 +1,94 @@
+add_namespace = awl
+
+country_event = {
+	id = awl.1
+	title = awl.1.t
+	desc = awl.1.desc
+	picture = GFX_report_event_military_planning
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = awl.1.a
+		add_equipment_to_stockpile = {
+			type = infantry_equipment_0
+			amount = 250
+			producer = ROOT
+		}
+	}
+}
+
+country_event = {
+	id = awl.10
+	title = awl.10.t
+	desc = awl.10.desc
+	picture = GFX_report_event_military_planning
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		set_politics = {
+			ruling_party = neutrality
+			elections_allowed = no
+		}
+		hidden_effect = {
+			retire_country_leader = yes
+			create_country_leader = {
+				name = "Xerxes I"
+				desc = "AWL_XERXES_DESC"
+				picture = GFX_portrait_awl_xerxes
+				expire = "1965.1.1"
+				ideology = despotism
+				traits = { }
+			}
+		}
+		add_ideas = awl_satrapal_system
+		add_opinion_modifier = { target = GRE modifier = awl_rival_civilizations }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1200 producer = ROOT }
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 48 producer = ROOT }
+	}
+
+	option = {
+		name = awl.10.a
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = awl.20
+	title = awl.20.t
+	desc = awl.20.desc
+	picture = GFX_report_event_military_planning
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		set_politics = {
+			ruling_party = neutrality
+			elections_allowed = no
+		}
+		hidden_effect = {
+			retire_country_leader = yes
+			create_country_leader = {
+				name = "Themistocles"
+				desc = "AWL_THEMISTOCLES_DESC"
+				picture = GFX_portrait_awl_themistocles
+				expire = "1965.1.1"
+				ideology = despotism
+				traits = { }
+			}
+		}
+		add_ideas = awl_greek_city_states
+		add_opinion_modifier = { target = PER modifier = awl_rival_civilizations }
+		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 700 producer = ROOT }
+		add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 72 producer = ROOT }
+	}
+
+	option = {
+		name = awl.20.a
+		add_political_power = 25
+	}
+}
