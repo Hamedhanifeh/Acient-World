@@ -1,0 +1,1 @@
+# Vanilla achievements depend on the global 1936 map and are disabled for AWL.

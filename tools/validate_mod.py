@@ -133,10 +133,16 @@ def main() -> int:
         issues.append("outer descriptor has an unexpected launcher path")
 
     required_replace_paths = {
+        "common/ai_areas",
+        "common/ai_faction_theaters",
         "common/ai_strategy",
         "common/ai_strategy_plans",
         "common/bookmarks",
+        "common/decisions",
+        "common/national_focus",
         "common/on_actions",
+        "common/scripted_triggers",
+        "events",
         "history/countries",
         "history/diplomacy",
         "history/states",
@@ -144,13 +150,11 @@ def main() -> int:
         "map",
         "map/strategicregions",
         "tutorial",
+        "tests",
     }
     unsafe_replace_paths = {
         "common/country_tags",
-        "common/decisions",
-        "common/national_focus",
         "common/technologies",
-        "events",
     }
     for label, contents in (("inner", descriptor), ("outer", outer)):
         replace_paths = set(re.findall(r'(?m)^replace_path="([^"]+)"', contents))
@@ -186,9 +190,16 @@ def main() -> int:
 
     focus_path = MOD / "common" / "national_focus" / "awl_focus_trees.txt"
     focus_text = focus_path.read_text(encoding="utf-8-sig")
-    focus_ids = re.findall(
-        r"(?m)^\s*id\s*=\s*(awl_(?:aem|ath|spa)_[a-z0-9_]+)\s*$", focus_text
+    all_focus_file_ids = re.findall(
+        r"(?m)^\s*id\s*=\s*(awl_[a-z0-9_]+)\s*$", focus_text
     )
+    focus_tree_ids = set(
+        re.findall(
+            r"(?ms)^focus_tree\s*=\s*\{\s*id\s*=\s*(awl_[a-z0-9_]+)\s*$",
+            focus_text,
+        )
+    )
+    focus_ids = [focus_id for focus_id in all_focus_file_ids if focus_id not in focus_tree_ids]
     expected_focuses = compatibility["expected_focus_count"]
     if len(focus_ids) != expected_focuses or len(set(focus_ids)) != expected_focuses:
         issues.append(f"expected {expected_focuses} unique focuses, found {len(set(focus_ids))}")
@@ -196,7 +207,7 @@ def main() -> int:
         if focus_id not in localisation_keys or f"{focus_id}_desc" not in localisation_keys:
             issues.append(f"missing focus localisation: {focus_id}")
     for reference in re.findall(
-        r"focus\s*=\s*(awl_(?:aem|ath|spa)_[a-z0-9_]+)", focus_text
+        r"focus\s*=\s*(awl_[a-z0-9_]+)", focus_text
     ):
         if reference not in focus_ids:
             issues.append(f"focus prerequisite refers to missing id: {reference}")
@@ -251,6 +262,8 @@ def main() -> int:
         issues.append("missing safe total-conversion tutorial override")
     else:
         tutorial_text = tutorial_path.read_text(encoding="utf-8-sig")
+        if not re.search(r"(?m)^\s*tutorial\s*=\s*\{", tutorial_text):
+            issues.append("tutorial override must contain at least one tutorial entry")
         if re.search(r"(?m)^\s*(?:state|target|direction_pointer)\s*=\s*\d+", tutorial_text):
             issues.append("tutorial override contains a hard-coded map reference")
         if re.search(r"(?m)^\s*highlight_(?:states|provinces)(?:_trigger)?\s*=", tutorial_text):

@@ -8,6 +8,25 @@ spriteTypes = {
 	spriteType = { name = "GFX_awl_war_chariot_medium" texturefile = "gfx/interface/equipment/awl_war_chariot.dds" }
 	spriteType = { name = "GFX_awl_supply_wagons_medium" texturefile = "gfx/interface/equipment/awl_supply_wagons.dds" }
 	spriteType = { name = "GFX_awl_camp_equipment_medium" texturefile = "gfx/interface/equipment/awl_camp_equipment.dds" }
+	# Ancient artwork on the stable HOI4 1.19 research-grid identifiers.
+	spriteType = { name = "GFX_infantry_weapons_medium" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }
+	spriteType = { name = "GFX_infantry_weapons1_medium" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }
+	spriteType = { name = "GFX_improved_infantry_weapons_medium" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }
+	spriteType = { name = "GFX_advanced_infantry_weapons_medium" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }
+	spriteType = { name = "GFX_interwar_antiair_medium" texturefile = "gfx/interface/equipment/awl_missile_troops.dds" }
+	spriteType = { name = "GFX_antiair1_medium" texturefile = "gfx/interface/equipment/awl_missile_troops.dds" }
+	spriteType = { name = "GFX_antiair2_medium" texturefile = "gfx/interface/equipment/awl_missile_troops.dds" }
+	spriteType = { name = "GFX_interwar_antitank_medium" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }
+	spriteType = { name = "GFX_antitank1_medium" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }
+	spriteType = { name = "GFX_antitank2_medium" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }
+	spriteType = { name = "GFX_gw_artillery_medium" texturefile = "gfx/interface/equipment/awl_siege_train.dds" }
+	spriteType = { name = "GFX_interwar_artillery_medium" texturefile = "gfx/interface/equipment/awl_siege_train.dds" }
+	spriteType = { name = "GFX_artillery1_medium" texturefile = "gfx/interface/equipment/awl_siege_train.dds" }
+	spriteType = { name = "GFX_support_weapons_medium" texturefile = "gfx/interface/equipment/awl_camp_equipment.dds" }
+	spriteType = { name = "GFX_support_weapons2_medium" texturefile = "gfx/interface/equipment/awl_camp_equipment.dds" }
+	spriteType = { name = "GFX_motorised_infantry_medium" texturefile = "gfx/interface/equipment/awl_supply_wagons.dds" }
+	spriteType = { name = "GFX_mechanised_infantry_medium" texturefile = "gfx/interface/equipment/awl_war_chariot.dds" }
+	spriteType = { name = "GFX_mechanised_infantry2_medium" texturefile = "gfx/interface/equipment/awl_war_chariot.dds" }
 	spriteType = { name = "GFX_awl_levy_arms_medium" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }
 	spriteType = { name = "GFX_awl_field_panoply_medium" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }
 	spriteType = { name = "GFX_awl_standardized_iron_medium" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }

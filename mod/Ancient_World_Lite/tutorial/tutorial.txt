@@ -1,3 +1,8 @@
 # Ancient World Lite replaces the vanilla Italy/Ethiopia tutorial.
 # The vanilla tutorial hard-codes state 550 and several vanilla province IDs,
-# which do not exist on the lightweight regional map.
+# which do not exist on the lightweight regional map. HOI4 1.19 requires at
+# least one tutorial entry, so retain a map-independent terminal page.
+
+tutorial = {
+	window = "tutorial_screen_last"
+}

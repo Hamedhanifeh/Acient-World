@@ -1,0 +1,6 @@
+awl_world_theater = {
+	name = AWL_WORLD_STRATEGIC_REGION
+	regions = { 1 }
+	cancel = { always = no }
+	ai_will_do = { base = 1 }
+}

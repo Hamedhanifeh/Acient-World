@@ -1,0 +1,5 @@
+areas = {
+	awl_world_area = {
+		strategic_regions = { 1 }
+	}
+}

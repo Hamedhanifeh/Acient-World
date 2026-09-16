@@ -1,0 +1,1 @@
+# Vanilla debug tests reference countries and states outside the regional map.

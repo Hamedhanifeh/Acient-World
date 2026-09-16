@@ -1,4 +1,48 @@
 focus_tree = {
+	id = awl_generic_focus
+	country = { factor = 1 }
+	default = yes
+	reset_on_civilwar = no
+
+	focus = {
+		id = awl_generic_council
+		icon = GFX_awl_focus_authority
+		x = 4
+		y = 0
+		cost = 4
+		completion_reward = { add_political_power = 60 add_stability = 0.03 }
+	}
+	focus = {
+		id = awl_generic_muster
+		icon = GFX_awl_focus_weapons
+		prerequisite = { focus = awl_generic_council }
+		x = 2
+		y = 1
+		cost = 4
+		completion_reward = { army_experience = 10 add_war_support = 0.03 }
+	}
+	focus = {
+		id = awl_generic_fields
+		icon = GFX_awl_focus_road
+		prerequisite = { focus = awl_generic_council }
+		x = 6
+		y = 1
+		cost = 4
+		completion_reward = { add_stability = 0.05 add_political_power = 35 }
+	}
+	focus = {
+		id = awl_generic_fortifications
+		icon = GFX_awl_focus_siege
+		prerequisite = { focus = awl_generic_muster }
+		prerequisite = { focus = awl_generic_fields }
+		x = 4
+		y = 2
+		cost = 4
+		completion_reward = { army_experience = 10 add_war_support = 0.04 }
+	}
+}
+
+focus_tree = {
 	id = awl_achaemenid_focus
 	country = { factor = 0 modifier = { add = 100 tag = AEM } }
 	default = no
