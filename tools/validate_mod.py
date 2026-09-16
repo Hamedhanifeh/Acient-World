@@ -143,6 +143,7 @@ def main() -> int:
         "history/units",
         "map",
         "map/strategicregions",
+        "tutorial",
     }
     unsafe_replace_paths = {
         "common/country_tags",
@@ -245,6 +246,16 @@ def main() -> int:
             if not 250 <= year <= 300:
                 issues.append(f"equipment year outside ancient campaign range in {path.name}: {year}")
 
+    tutorial_path = MOD / "tutorial" / "tutorial.txt"
+    if not tutorial_path.is_file():
+        issues.append("missing safe total-conversion tutorial override")
+    else:
+        tutorial_text = tutorial_path.read_text(encoding="utf-8-sig")
+        if re.search(r"(?m)^\s*(?:state|target|direction_pointer)\s*=\s*\d+", tutorial_text):
+            issues.append("tutorial override contains a hard-coded map reference")
+        if re.search(r"(?m)^\s*highlight_(?:states|provinces)(?:_trigger)?\s*=", tutorial_text):
+            issues.append("tutorial override contains a hard-coded highlighted map reference")
+
     map_dir = MOD / "map"
     required_map_files = {
         "buildings.txt", "colors.txt", "default.map", "definition.csv", "provinces.bmp", "terrain.bmp",
@@ -300,6 +311,25 @@ def main() -> int:
         for row in port_rows:
             if len(row) != 7 or not 1 <= int(row[0]) <= compatibility["expected_state_count"]:
                 issues.append(f"invalid naval-base spawn row: {';'.join(row)}")
+        required_state_sites = {
+            "air_base": 1,
+            "rocket_site_spawn": 1,
+            "anti_air_building": 3,
+        }
+        parsed_building_rows = [line.split(";") for line in building_lines if line.strip()]
+        for state_id in range(1, compatibility["expected_state_count"] + 1):
+            for building_type, expected_count in required_state_sites.items():
+                actual_count = sum(
+                    len(row) == 7
+                    and row[0] == str(state_id)
+                    and row[1] == building_type
+                    for row in parsed_building_rows
+                )
+                if actual_count != expected_count:
+                    issues.append(
+                        f"state {state_id} needs {expected_count} {building_type} sites, "
+                        f"found {actual_count}"
+                    )
 
     strategic_ids: set[int] = set()
     province_strategic_regions: dict[int, list[int]] = {}
@@ -389,10 +419,20 @@ def main() -> int:
 
     tags_path = MOD / "common" / "country_tags" / "00_awl_countries.txt"
     country_count = 0
+    country_tags: list[str] = []
     if tags_path.is_file():
-        country_count = len(re.findall(r"(?m)^[A-Z0-9]{3}\s*=", tags_path.read_text(encoding="utf-8-sig")))
+        country_tags = re.findall(
+            r"(?m)^([A-Z0-9]{3})\s*=",
+            tags_path.read_text(encoding="utf-8-sig"),
+        )
+        country_count = len(country_tags)
     if country_count != compatibility["expected_country_count"]:
         issues.append(f"expected {compatibility['expected_country_count']} countries, found {country_count}")
+    names_path = MOD / "common" / "names" / "00_awl_names.txt"
+    names_text = names_path.read_text(encoding="utf-8-sig") if names_path.is_file() else ""
+    for tag in country_tags:
+        if not re.search(rf"(?m)^{tag}\s*=\s*\{{", names_text):
+            issues.append(f"missing character name pool for {tag}")
 
     defines_path = MOD / "common" / "defines" / "awl_defines.lua"
     defines_text = defines_path.read_text(encoding="utf-8-sig") if defines_path.is_file() else ""
@@ -421,6 +461,16 @@ def main() -> int:
         wanted = (expected["width"], expected["height"], expected["bits_per_pixel"])
         if actual != wanted:
             issues.append(f"portrait format mismatch for {filename}: {actual} != {wanted}")
+
+    for flag_dir in (MOD / "gfx" / "flags", MOD / "gfx" / "flags" / "medium", MOD / "gfx" / "flags" / "small"):
+        for tag in country_tags:
+            flag_path = flag_dir / f"{tag}.tga"
+            if not flag_path.is_file():
+                issues.append(f"missing flag texture: {flag_path.relative_to(MOD)}")
+                continue
+            raw = flag_path.read_bytes()
+            if len(raw) < 18 or raw[16] != 32:
+                issues.append(f"flag texture is not 32-bit: {flag_path.relative_to(MOD)}")
 
     on_actions = (MOD / "common" / "on_actions" / "awl_on_actions.txt").read_text(
         encoding="utf-8-sig"

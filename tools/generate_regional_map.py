@@ -138,6 +138,80 @@ STATE_SEEDS = [
 ]
 
 
+ANCIENT_NAME_POOLS = {
+    "persian": {
+        "male": ("Artabanes", "Mardonius", "Hydarnes", "Megabyzus", "Gobryas", "Masistes"),
+        "female": ("Atossa", "Amestris", "Artystone", "Parysatis"),
+        "surnames": ("Achaemenid", "Parsa", "Mede", "Bactrian", "Sogdian"),
+    },
+    "hellenic": {
+        "male": ("Aristides", "Cimon", "Pausanias", "Miltiades", "Leotychidas", "Xanthippus"),
+        "female": ("Gorgo", "Elpinice", "Timarete", "Agariste"),
+        "surnames": ("Alcmaeonid", "Eurypontid", "Agid", "Philaid", "Athenian", "Lacedaemonian"),
+    },
+    "thracian": {
+        "male": ("Teres", "Sitalces", "Sparadokos", "Seuthes", "Cotys", "Rhesus"),
+        "female": ("Bendis", "Abrotonon", "Tyria"),
+        "surnames": ("Odrysian", "Getic", "Bessian", "Triballian"),
+    },
+    "levantine": {
+        "male": ("Eshmunazar", "Tabnit", "Bodastart", "Hiram", "Abdemon", "Baaleser"),
+        "female": ("Astarte", "Elissa", "Sophonisba", "Batnoam"),
+        "surnames": ("Sidonian", "Tyrian", "Byblian", "Cypriot"),
+    },
+    "egyptian": {
+        "male": ("Psamtik", "Pedubast", "Hakor", "Nectanebo", "Djedhor", "Pami"),
+        "female": ("Nitocris", "Takhuit", "Udjasu", "Berenib"),
+        "surnames": ("Memphite", "Saitic", "Theban", "Naucratite"),
+    },
+    "italic": {
+        "male": ("Aulus", "Gaius", "Lucius", "Marcus", "Publius", "Titus"),
+        "female": ("Aemilia", "Claudia", "Cornelia", "Tullia"),
+        "surnames": ("Fabius", "Valerius", "Horatius", "Junius", "Tarquinius", "Cloelius"),
+    },
+    "celtic": {
+        "male": ("Brennus", "Ambicatus", "Segovesus", "Bellovesus", "Cativolcus", "Diviciacus"),
+        "female": ("Cartimandua", "Chiomara", "Onomaris", "Boudica"),
+        "surnames": ("Arvernian", "Aeduan", "Belgae", "Helvetian", "Briton"),
+    },
+    "iberian": {
+        "male": ("Indibilis", "Mandonius", "Istolatius", "Orison", "Audax", "Minurus"),
+        "female": ("Himilce", "Iltirta", "Aunia"),
+        "surnames": ("Ilergete", "Edetani", "Turdetani", "Celtiberian"),
+    },
+    "scythian": {
+        "male": ("Ariapeithes", "Scyles", "Octamasadas", "Idanthyrsus", "Spargapithes", "Targitaus"),
+        "female": ("Tomyris", "Tirgatao", "Oiorpata"),
+        "surnames": ("Royal Scythian", "Saka", "Massagetae", "Dahae"),
+    },
+    "libyan": {
+        "male": ("Hanno", "Hasdrubal", "Bomilcar", "Mago", "Naravas", "Mathos"),
+        "female": ("Elissa", "Sophonisba", "Salammbo", "Asherah"),
+        "surnames": ("Barcid", "Magonid", "Numidian", "Libyan", "Punic"),
+    },
+    "arabian": {
+        "male": ("Karib", "Yada", "Sumuhu", "Ilsharah", "Wahabil", "Abdkarib"),
+        "female": ("Shamsi", "Zabibe", "Samsi", "Yati"),
+        "surnames": ("Sabaean", "Qatabanian", "Minaean", "Dedanite"),
+    },
+}
+
+COUNTRY_NAME_POOL = {
+    "AEM": "persian",
+    "ATH": "hellenic", "LAC": "hellenic", "TBE": "hellenic",
+    "MCD": "hellenic", "ION": "hellenic", "SRA": "hellenic",
+    "THR": "thracian",
+    "PHO": "levantine", "KPR": "levantine",
+    "KMT": "egyptian",
+    "RME": "italic", "ETR": "italic",
+    "CEL": "celtic",
+    "IBE": "iberian",
+    "SCY": "scythian",
+    "PUN": "libyan", "LBY": "libyan",
+    "ARB": "arabian",
+}
+
+
 def xy(lon: float, lat: float) -> tuple[int, int]:
     x = round((lon - LON_MIN) / (LON_MAX - LON_MIN) * (WIDTH - 1))
     y = round((LAT_MAX - lat) / (LAT_MAX - LAT_MIN) * (HEIGHT - 1))
@@ -334,12 +408,17 @@ def province_components(land: np.ndarray) -> tuple[np.ndarray, list[dict]]:
         mask = provinces == old_id
         compact[mask] = new_id
         ys, xs = np.where(mask)
+        centroid_x = float(xs.mean())
+        centroid_y = float(ys.mean())
+        site_index = int(np.argmin((xs - centroid_x) ** 2 + (ys - centroid_y) ** 2))
         rebuilt.append({
             "id": new_id,
             "land": old_land[old_id],
             "pixels": len(xs),
-            "x": float(xs.mean()),
-            "y": float(ys.mean()),
+            "x": centroid_x,
+            "y": centroid_y,
+            "site_x": int(xs[site_index]),
+            "site_y": int(ys[site_index]),
             "coastal": False,
         })
     provinces = compact
@@ -672,8 +751,10 @@ def write_strategic_regions(records: list[dict], assignments: dict[int, int]) ->
 def write_country_files(state_data: list[dict]) -> None:
     common_countries = MOD / "common" / "countries"
     country_tags = MOD / "common" / "country_tags"
+    names_dir = MOD / "common" / "names"
     common_countries.mkdir(parents=True, exist_ok=True)
     country_tags.mkdir(parents=True, exist_ok=True)
+    names_dir.mkdir(parents=True, exist_ok=True)
     for file in common_countries.glob("*.txt"):
         file.unlink()
     tags = []
@@ -772,6 +853,24 @@ def write_country_files(state_data: list[dict]) -> None:
         (UNITS / f"{country.tag}_274.txt").write_text(template, encoding="utf-8")
 
     (country_tags / "00_awl_countries.txt").write_text("\n".join(tags) + "\n", encoding="utf-8")
+    name_blocks = []
+    for country in COUNTRIES:
+        pool = ANCIENT_NAME_POOLS[COUNTRY_NAME_POOL[country.tag]]
+        quoted = {
+            category: " ".join(f'"{value}"' for value in values)
+            for category, values in pool.items()
+        }
+        name_blocks.append(
+            f'{country.tag} = {{\n'
+            f'\tmale = {{ names = {{ {quoted["male"]} }} }}\n'
+            f'\tfemale = {{ names = {{ {quoted["female"]} }} }}\n'
+            f'\tsurnames = {{ {quoted["surnames"]} }}\n'
+            '\tcallsigns = { }\n'
+            '\tprefix = o_operation\n'
+            '\toperation = { 0 = { o_default_operation } }\n'
+            '}\n'
+        )
+    (names_dir / "00_awl_names.txt").write_text("\n".join(name_blocks), encoding="utf-8")
 
 
 def draw_symbol(draw: ImageDraw.ImageDraw, tag: str, size: tuple[int, int], color: tuple[int, int, int]) -> None:
@@ -799,7 +898,7 @@ def write_flags() -> None:
             border = max(1, size[1] // 18)
             draw.rectangle((border, border, size[0] - border - 1, size[1] - border - 1), outline=(43, 31, 24), width=border)
             draw_symbol(draw, country.tag, size, country.color)
-            image.save(directory / f"{country.tag}.tga")
+            image.convert("RGBA").save(directory / f"{country.tag}.tga")
 
 
 def write_map_text(
@@ -850,18 +949,38 @@ def write_map_text(
         for state in state_data
         for province_id in state["provinces"]
     }
+    record_by_id = {record["id"]: record for record in records}
+    building_rows = [
+        f'{province_state[record["id"]]};naval_base_spawn;{record["port_x"]:.2f};10.00;'
+        f'{HEIGHT - 1 - record["port_y"]:.2f};0.00;{record["id"]}'
+        for record in records
+        if record["coastal"]
+    ]
+    for state in state_data:
+        capital = record_by_id[state["capital_province"]]
+        capital_x = capital["site_x"]
+        capital_z = HEIGHT - 1 - capital["site_y"]
+        building_rows.extend([
+            f'{state["id"]};air_base;{capital_x:.2f};10.00;{capital_z:.2f};0.00;0',
+            f'{state["id"]};rocket_site_spawn;{capital_x:.2f};10.00;{capital_z:.2f};2.10;0',
+        ])
+        site_provinces = state["provinces"][:3]
+        while len(site_provinces) < 3:
+            site_provinces.append(state["capital_province"])
+        for index, province_id in enumerate(site_provinces):
+            site = record_by_id[province_id]
+            building_rows.append(
+                f'{state["id"]};anti_air_building;{site["site_x"]:.2f};10.00;'
+                f'{HEIGHT - 1 - site["site_y"]:.2f};{index * 2.10:.2f};0'
+            )
     (MAP / "buildings.txt").write_text(
-        "\n".join(
-            f'{province_state[record["id"]]};naval_base_spawn;{record["port_x"]:.2f};10.00;'
-            f'{HEIGHT - 1 - record["port_y"]:.2f};0.00;{record["id"]}'
-            for record in records
-            if record["coastal"]
-        ),
+        "\n".join(building_rows),
         encoding="utf-8",
     )
     (MAP / "unitstacks.txt").write_text(
         "\n".join(
-            f'{record["id"]};0;{record["x"]:.2f};10.00;{HEIGHT - 1 - record["y"]:.2f};0.00;0.00'
+            f'{record["id"]};0;{record["site_x"]:.2f};10.00;'
+            f'{HEIGHT - 1 - record["site_y"]:.2f};0.00;0.00'
             for record in records
             if record["land"]
         )

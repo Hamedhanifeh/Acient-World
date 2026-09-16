@@ -1,0 +1,170 @@
+AEM = {
+	male = { names = { "Artabanes" "Mardonius" "Hydarnes" "Megabyzus" "Gobryas" "Masistes" } }
+	female = { names = { "Atossa" "Amestris" "Artystone" "Parysatis" } }
+	surnames = { "Achaemenid" "Parsa" "Mede" "Bactrian" "Sogdian" }
+	callsigns = { }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+}
+
+ATH = {
+	male = { names = { "Aristides" "Cimon" "Pausanias" "Miltiades" "Leotychidas" "Xanthippus" } }
+	female = { names = { "Gorgo" "Elpinice" "Timarete" "Agariste" } }
+	surnames = { "Alcmaeonid" "Eurypontid" "Agid" "Philaid" "Athenian" "Lacedaemonian" }
+	callsigns = { }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+}
+
+LAC = {
+	male = { names = { "Aristides" "Cimon" "Pausanias" "Miltiades" "Leotychidas" "Xanthippus" } }
+	female = { names = { "Gorgo" "Elpinice" "Timarete" "Agariste" } }
+	surnames = { "Alcmaeonid" "Eurypontid" "Agid" "Philaid" "Athenian" "Lacedaemonian" }
+	callsigns = { }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+}
+
+TBE = {
+	male = { names = { "Aristides" "Cimon" "Pausanias" "Miltiades" "Leotychidas" "Xanthippus" } }
+	female = { names = { "Gorgo" "Elpinice" "Timarete" "Agariste" } }
+	surnames = { "Alcmaeonid" "Eurypontid" "Agid" "Philaid" "Athenian" "Lacedaemonian" }
+	callsigns = { }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+}
+
+MCD = {
+	male = { names = { "Aristides" "Cimon" "Pausanias" "Miltiades" "Leotychidas" "Xanthippus" } }
+	female = { names = { "Gorgo" "Elpinice" "Timarete" "Agariste" } }
+	surnames = { "Alcmaeonid" "Eurypontid" "Agid" "Philaid" "Athenian" "Lacedaemonian" }
+	callsigns = { }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+}
+
+THR = {
+	male = { names = { "Teres" "Sitalces" "Sparadokos" "Seuthes" "Cotys" "Rhesus" } }
+	female = { names = { "Bendis" "Abrotonon" "Tyria" } }
+	surnames = { "Odrysian" "Getic" "Bessian" "Triballian" }
+	callsigns = { }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+}
+
+ION = {
+	male = { names = { "Aristides" "Cimon" "Pausanias" "Miltiades" "Leotychidas" "Xanthippus" } }
+	female = { names = { "Gorgo" "Elpinice" "Timarete" "Agariste" } }
+	surnames = { "Alcmaeonid" "Eurypontid" "Agid" "Philaid" "Athenian" "Lacedaemonian" }
+	callsigns = { }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+}
+
+PHO = {
+	male = { names = { "Eshmunazar" "Tabnit" "Bodastart" "Hiram" "Abdemon" "Baaleser" } }
+	female = { names = { "Astarte" "Elissa" "Sophonisba" "Batnoam" } }
+	surnames = { "Sidonian" "Tyrian" "Byblian" "Cypriot" }
+	callsigns = { }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+}
+
+KMT = {
+	male = { names = { "Psamtik" "Pedubast" "Hakor" "Nectanebo" "Djedhor" "Pami" } }
+	female = { names = { "Nitocris" "Takhuit" "Udjasu" "Berenib" } }
+	surnames = { "Memphite" "Saitic" "Theban" "Naucratite" }
+	callsigns = { }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+}
+
+KPR = {
+	male = { names = { "Eshmunazar" "Tabnit" "Bodastart" "Hiram" "Abdemon" "Baaleser" } }
+	female = { names = { "Astarte" "Elissa" "Sophonisba" "Batnoam" } }
+	surnames = { "Sidonian" "Tyrian" "Byblian" "Cypriot" }
+	callsigns = { }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+}
+
+PUN = {
+	male = { names = { "Hanno" "Hasdrubal" "Bomilcar" "Mago" "Naravas" "Mathos" } }
+	female = { names = { "Elissa" "Sophonisba" "Salammbo" "Asherah" } }
+	surnames = { "Barcid" "Magonid" "Numidian" "Libyan" "Punic" }
+	callsigns = { }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+}
+
+SRA = {
+	male = { names = { "Aristides" "Cimon" "Pausanias" "Miltiades" "Leotychidas" "Xanthippus" } }
+	female = { names = { "Gorgo" "Elpinice" "Timarete" "Agariste" } }
+	surnames = { "Alcmaeonid" "Eurypontid" "Agid" "Philaid" "Athenian" "Lacedaemonian" }
+	callsigns = { }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+}
+
+RME = {
+	male = { names = { "Aulus" "Gaius" "Lucius" "Marcus" "Publius" "Titus" } }
+	female = { names = { "Aemilia" "Claudia" "Cornelia" "Tullia" } }
+	surnames = { "Fabius" "Valerius" "Horatius" "Junius" "Tarquinius" "Cloelius" }
+	callsigns = { }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+}
+
+ETR = {
+	male = { names = { "Aulus" "Gaius" "Lucius" "Marcus" "Publius" "Titus" } }
+	female = { names = { "Aemilia" "Claudia" "Cornelia" "Tullia" } }
+	surnames = { "Fabius" "Valerius" "Horatius" "Junius" "Tarquinius" "Cloelius" }
+	callsigns = { }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+}
+
+CEL = {
+	male = { names = { "Brennus" "Ambicatus" "Segovesus" "Bellovesus" "Cativolcus" "Diviciacus" } }
+	female = { names = { "Cartimandua" "Chiomara" "Onomaris" "Boudica" } }
+	surnames = { "Arvernian" "Aeduan" "Belgae" "Helvetian" "Briton" }
+	callsigns = { }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+}
+
+IBE = {
+	male = { names = { "Indibilis" "Mandonius" "Istolatius" "Orison" "Audax" "Minurus" } }
+	female = { names = { "Himilce" "Iltirta" "Aunia" } }
+	surnames = { "Ilergete" "Edetani" "Turdetani" "Celtiberian" }
+	callsigns = { }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+}
+
+SCY = {
+	male = { names = { "Ariapeithes" "Scyles" "Octamasadas" "Idanthyrsus" "Spargapithes" "Targitaus" } }
+	female = { names = { "Tomyris" "Tirgatao" "Oiorpata" } }
+	surnames = { "Royal Scythian" "Saka" "Massagetae" "Dahae" }
+	callsigns = { }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+}
+
+LBY = {
+	male = { names = { "Hanno" "Hasdrubal" "Bomilcar" "Mago" "Naravas" "Mathos" } }
+	female = { names = { "Elissa" "Sophonisba" "Salammbo" "Asherah" } }
+	surnames = { "Barcid" "Magonid" "Numidian" "Libyan" "Punic" }
+	callsigns = { }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+}
+
+ARB = {
+	male = { names = { "Karib" "Yada" "Sumuhu" "Ilsharah" "Wahabil" "Abdkarib" } }
+	female = { names = { "Shamsi" "Zabibe" "Samsi" "Yati" } }
+	surnames = { "Sabaean" "Qatabanian" "Minaean" "Dedanite" }
+	callsigns = { }
+	prefix = o_operation
+	operation = { 0 = { o_default_operation } }
+}

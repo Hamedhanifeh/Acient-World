@@ -1,4 +1,4 @@
-version="0.4.2"
+version="0.4.3"
 tags={
 	"Historical"
 	"Gameplay"
@@ -17,3 +17,4 @@ replace_path="history/units"
 replace_path="history/diplomacy"
 replace_path="map"
 replace_path="map/strategicregions"
+replace_path="tutorial"
