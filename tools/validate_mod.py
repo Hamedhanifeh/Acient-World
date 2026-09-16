@@ -46,6 +46,51 @@ def descriptor_value(text: str, key: str) -> str | None:
     return match.group(1) if match else None
 
 
+def bmp_province_adjacency(
+    path: Path,
+    colour_to_province: dict[tuple[int, int, int], int],
+) -> tuple[dict[int, set[int]], set[tuple[int, int, int]]]:
+    """Read an uncompressed 24-bit province BMP using only the standard library."""
+    raw = path.read_bytes()
+    if raw[:2] != b"BM" or len(raw) < 54:
+        raise ValueError("invalid BMP header")
+    pixel_offset = struct.unpack_from("<I", raw, 10)[0]
+    width = struct.unpack_from("<i", raw, 18)[0]
+    signed_height = struct.unpack_from("<i", raw, 22)[0]
+    bits_per_pixel = struct.unpack_from("<H", raw, 28)[0]
+    compression = struct.unpack_from("<I", raw, 30)[0]
+    if width <= 0 or signed_height == 0 or bits_per_pixel != 24 or compression != 0:
+        raise ValueError("provinces.bmp must be an uncompressed 24-bit BMP")
+    height = abs(signed_height)
+    row_stride = ((width * 3 + 3) // 4) * 4
+    rows: list[list[int]] = []
+    unknown_colours: set[tuple[int, int, int]] = set()
+    for file_y in range(height):
+        start = pixel_offset + file_y * row_stride
+        row: list[int] = []
+        for x in range(width):
+            blue, green, red = raw[start + x * 3 : start + x * 3 + 3]
+            colour = (red, green, blue)
+            province_id = colour_to_province.get(colour, 0)
+            if not province_id:
+                unknown_colours.add(colour)
+            row.append(province_id)
+        rows.append(row)
+
+    adjacency: dict[int, set[int]] = {province_id: set() for province_id in colour_to_province.values()}
+    for y, row in enumerate(rows):
+        next_row = rows[y + 1] if y + 1 < height else None
+        for x, province_id in enumerate(row):
+            neighbours = [row[(x + 1) % width]]
+            if next_row is not None:
+                neighbours.append(next_row[x])
+            for neighbour_id in neighbours:
+                if province_id and neighbour_id and province_id != neighbour_id:
+                    adjacency[province_id].add(neighbour_id)
+                    adjacency[neighbour_id].add(province_id)
+    return adjacency, unknown_colours
+
+
 def direct_block_keys(text: str) -> list[str]:
     """Return assignments that open blocks directly inside the file's root block."""
     depth = 0
@@ -225,6 +270,8 @@ def main() -> int:
             issues.append(f"map dimension mismatch for {filename}: {(width, height)}")
 
     definition = map_dir / "definition.csv"
+    province_ids: set[int] = set()
+    colour_to_province: dict[tuple[int, int, int], int] = {}
     if definition.is_file():
         definition_rows = [
             line.split(";")
@@ -236,6 +283,10 @@ def main() -> int:
         if province_count != compatibility["expected_province_count"]:
             issues.append(f"expected {compatibility['expected_province_count']} provinces, found {province_count}")
         province_ids = {int(row[0]) for row in province_rows}
+        colour_to_province = {
+            (int(row[1]), int(row[2]), int(row[3])): int(row[0])
+            for row in province_rows
+        }
         if province_ids != set(range(1, province_count + 1)):
             issues.append("province ids are not contiguous from 1")
         coastal_ids = {int(row[0]) for row in province_rows if row[5] == "true"}
@@ -251,19 +302,90 @@ def main() -> int:
                 issues.append(f"invalid naval-base spawn row: {';'.join(row)}")
 
     strategic_ids: set[int] = set()
+    province_strategic_regions: dict[int, list[int]] = {}
     for path in sorted((map_dir / "strategicregions").glob("*.txt")):
         text = path.read_text(encoding="utf-8-sig")
         match = re.search(r"(?m)^\s*id\s*=\s*(\d+)\s*$", text)
         if not match:
             issues.append(f"missing strategic-region id: {path.name}")
             continue
-        strategic_ids.add(int(match.group(1)))
+        region_id = int(match.group(1))
+        strategic_ids.add(region_id)
+        provinces_match = re.search(r"\bprovinces\s*=\s*\{([^}]*)\}", text, re.DOTALL)
+        if not provinces_match:
+            issues.append(f"missing strategic-region provinces: {path.name}")
+            continue
+        for token in re.findall(r"\d+", provinces_match.group(1)):
+            province_strategic_regions.setdefault(int(token), []).append(region_id)
     if strategic_ids != set(range(1, len(strategic_ids) + 1)):
         issues.append("strategic-region ids are not contiguous from 1")
+    if definition.is_file():
+        missing_regions = province_ids - province_strategic_regions.keys()
+        duplicate_regions = {
+            province_id: regions
+            for province_id, regions in province_strategic_regions.items()
+            if len(regions) != 1
+        }
+        if missing_regions:
+            issues.append(f"{len(missing_regions)} provinces are missing from strategic regions")
+        if duplicate_regions:
+            issues.append(f"{len(duplicate_regions)} provinces appear in multiple strategic regions")
+        provinces_bmp = map_dir / "provinces.bmp"
+        if provinces_bmp.is_file() and colour_to_province:
+            try:
+                adjacency, unknown_colours = bmp_province_adjacency(
+                    provinces_bmp,
+                    colour_to_province,
+                )
+            except (ValueError, struct.error) as exc:
+                issues.append(f"cannot validate province connectivity: {exc}")
+            else:
+                if unknown_colours:
+                    issues.append(
+                        f"provinces.bmp contains {len(unknown_colours)} undefined colours"
+                    )
+                for region_id in sorted(strategic_ids):
+                    members = {
+                        province_id
+                        for province_id, regions in province_strategic_regions.items()
+                        if region_id in regions
+                    }
+                    if not members:
+                        issues.append(f"strategic region {region_id} has no provinces")
+                        continue
+                    reached: set[int] = set()
+                    pending = [next(iter(members))]
+                    while pending:
+                        province_id = pending.pop()
+                        if province_id in reached:
+                            continue
+                        reached.add(province_id)
+                        pending.extend((adjacency[province_id] & members) - reached)
+                    if reached != members:
+                        issues.append(
+                            f"strategic region {region_id} is disconnected "
+                            f"({len(members) - len(reached)} separated provinces)"
+                        )
 
-    state_count = len(list((MOD / "history" / "states").glob("*.txt")))
+    state_paths = list((MOD / "history" / "states").glob("*.txt"))
+    state_count = len(state_paths)
     if state_count != compatibility["expected_state_count"]:
         issues.append(f"expected {compatibility['expected_state_count']} states, found {state_count}")
+    for path in state_paths:
+        text = path.read_text(encoding="utf-8-sig")
+        state_id_match = re.search(r"(?m)^\s*id\s*=\s*(\d+)\s*$", text)
+        provinces_match = re.search(r"\bprovinces\s*=\s*\{([^}]*)\}", text, re.DOTALL)
+        if not state_id_match or not provinces_match:
+            continue
+        regions = {
+            region_id
+            for province_id in map(int, re.findall(r"\d+", provinces_match.group(1)))
+            for region_id in province_strategic_regions.get(province_id, [])
+        }
+        if len(regions) != 1:
+            issues.append(
+                f"state {state_id_match.group(1)} spans {len(regions)} strategic regions"
+            )
 
     tags_path = MOD / "common" / "country_tags" / "00_awl_countries.txt"
     country_count = 0

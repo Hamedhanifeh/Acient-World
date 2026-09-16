@@ -39,6 +39,7 @@ LON_MIN, LON_MAX = -20.0, 80.0
 LAT_MIN, LAT_MAX = 10.0, 70.0
 GRID_COLS, GRID_ROWS = 24, 12
 STRATEGIC_REGION_BASE = 1
+STRATEGIC_REGION_NAMES = ["Ancient World"]
 
 
 @dataclass(frozen=True)
@@ -578,6 +579,52 @@ def strategic_region_for(record: dict) -> int:
     return STRATEGIC_REGION_BASE + offset
 
 
+def province_adjacency(provinces: np.ndarray) -> dict[int, set[int]]:
+    """Return province neighbours, including the engine's horizontal map wrap."""
+    pair_arrays = [
+        np.stack((provinces[:, :-1].ravel(), provinces[:, 1:].ravel()), axis=1),
+        np.stack((provinces[:-1, :].ravel(), provinces[1:, :].ravel()), axis=1),
+        np.stack((provinces[:, -1], provinces[:, 0]), axis=1),
+    ]
+    pairs = np.concatenate(pair_arrays)
+    pairs = np.sort(pairs[pairs[:, 0] != pairs[:, 1]], axis=1)
+    pairs = np.unique(pairs, axis=0)
+    adjacency: dict[int, set[int]] = defaultdict(set)
+    for first, second in pairs:
+        first_id, second_id = int(first), int(second)
+        adjacency[first_id].add(second_id)
+        adjacency[second_id].add(first_id)
+    return adjacency
+
+
+def build_strategic_assignments(
+    provinces: np.ndarray,
+    records: list[dict],
+    state_data: list[dict],
+) -> dict[int, int]:
+    """Use one connected strategic region for the lightweight first map.
+
+    Split states and disconnected strategic regions are MAP_ERRORs.  The
+    regular 1.19 executable can terminate with a stack-buffer-overrun on those
+    errors even though debug mode continues.  A single connected region keeps
+    all states valid and is intentionally inexpensive for the lite milestone;
+    finer air/naval regions can be introduced once state topology is refined.
+    """
+    adjacency = province_adjacency(provinces)
+    province_ids = {record["id"] for record in records}
+    reached = set()
+    pending = [next(iter(province_ids))]
+    while pending:
+        province_id = pending.pop()
+        if province_id in reached:
+            continue
+        reached.add(province_id)
+        pending.extend((adjacency[province_id] & province_ids) - reached)
+    if reached != province_ids:
+        raise RuntimeError("Province graph is disconnected")
+    return {province_id: STRATEGIC_REGION_BASE for province_id in province_ids}
+
+
 def weather_text() -> str:
     days = [30, 27, 30, 29, 30, 29, 30, 30, 29, 30, 29, 30]
     temperatures = [(-4, 12), (-3, 14), (1, 18), (5, 23), (9, 28), (13, 33),
@@ -602,18 +649,13 @@ def weather_text() -> str:
     return "\n".join(blocks)
 
 
-def write_strategic_regions(records: list[dict]) -> None:
+def write_strategic_regions(records: list[dict], assignments: dict[int, int]) -> None:
     groups: dict[int, list[int]] = defaultdict(list)
     for record in records:
-        groups[strategic_region_for(record)].append(record["id"])
-    region_names = [
-        "Western Europe", "Western Mediterranean", "Central Europe",
-        "Aegean and Central Mediterranean", "Pontic Lands", "Eastern Mediterranean",
-        "Caspian and Steppe", "Iran and Arabia",
-    ]
+        groups[assignments[record["id"]]].append(record["id"])
     names = {
         STRATEGIC_REGION_BASE + offset: name
-        for offset, name in enumerate(region_names)
+        for offset, name in enumerate(STRATEGIC_REGION_NAMES)
     }
     for region_id, province_ids in sorted(groups.items()):
         text = (
@@ -760,7 +802,11 @@ def write_flags() -> None:
             image.save(directory / f"{country.tag}.tga")
 
 
-def write_map_text(records: list[dict], state_data: list[dict]) -> None:
+def write_map_text(
+    records: list[dict],
+    state_data: list[dict],
+    strategic_assignments: dict[int, int],
+) -> None:
     (MAP / "default.map").write_text(
         'definitions = "definition.csv"\n'
         'provinces = "provinces.bmp"\n'
@@ -824,7 +870,9 @@ def write_map_text(records: list[dict], state_data: list[dict]) -> None:
     )
     region_points: dict[int, list[tuple[float, float]]] = defaultdict(list)
     for record in records:
-        region_points[strategic_region_for(record)].append((record["x"], HEIGHT - 1 - record["y"]))
+        region_points[strategic_assignments[record["id"]]].append(
+            (record["x"], HEIGHT - 1 - record["y"])
+        )
     weather_positions = []
     for region_id, points in sorted(region_points.items()):
         x = sum(point[0] for point in points) / len(points)
@@ -862,11 +910,7 @@ def write_localisation(state_data: list[dict]) -> None:
     for state in state_data:
         lines.append(f' STATE_{state["id"]}:0 "{state["seed"].name}"')
         lines.append(f' VICTORY_POINTS_{state["capital_province"]}:0 "{state["seed"].city}"')
-    strategic_names = [
-        "Western Europe", "Western Mediterranean", "Central Europe", "Aegean and Central Mediterranean",
-        "Pontic Lands", "Eastern Mediterranean", "Caspian and Steppe", "Iran and Arabia",
-    ]
-    for index, name in enumerate(strategic_names, STRATEGIC_REGION_BASE):
+    for index, name in enumerate(STRATEGIC_REGION_NAMES, STRATEGIC_REGION_BASE):
         lines.append(f' STRATEGICREGION_{index}:0 "{name}"')
     target = MOD / "localisation" / "english" / "awl_map_l_english.yml"
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -881,11 +925,12 @@ def main() -> None:
     provinces, records = province_components(land)
     write_map_images(provinces, records, land)
     state_data, _ = assign_states(records)
+    strategic_assignments = build_strategic_assignments(provinces, records, state_data)
     write_states(state_data)
-    write_strategic_regions(records)
+    write_strategic_regions(records, strategic_assignments)
     write_country_files(state_data)
     write_flags()
-    write_map_text(records, state_data)
+    write_map_text(records, state_data, strategic_assignments)
     write_localisation(state_data)
     print(f"AWL_MAP_GENERATION=PASS provinces={len(records)} states={len(state_data)} countries={len(COUNTRIES)}")
 
