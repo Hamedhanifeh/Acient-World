@@ -26,3 +26,6 @@
 
 برای شروع کار ابری واقعی، این مخزن باید به یک Git remote خصوصی متصل یا در پروژه ابری Codex انتخاب شود. ایجاد remote خارجی بدون اجازه جداگانه انجام نمی‌شود.
 
+برای بازکردن بسته Git آماده‌شده بدون remote:
+
+`git clone -b main Ancient_World_Lite_cloud_ready_v0.3.0.bundle Ancient_World_Lite`

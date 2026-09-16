@@ -2,9 +2,11 @@
 *.py text eol=lf
 *.md text eol=lf
 *.json text eol=lf
+*.txt text eol=lf
+*.gfx text eol=lf
+*.mod text eol=lf
 *.ps1 text eol=crlf
 *.yml binary
 *.dds binary
 *.png binary
 *.zip binary
-
