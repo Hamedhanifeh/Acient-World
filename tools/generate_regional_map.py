@@ -38,7 +38,7 @@ HEIGHT = 512
 LON_MIN, LON_MAX = -20.0, 80.0
 LAT_MIN, LAT_MAX = 10.0, 70.0
 GRID_COLS, GRID_ROWS = 24, 12
-STRATEGIC_REGION_BASE = 901
+STRATEGIC_REGION_BASE = 1
 
 
 @dataclass(frozen=True)
@@ -348,17 +348,24 @@ def province_components(land: np.ndarray) -> tuple[np.ndarray, list[dict]]:
     for y in range(HEIGHT):
         for x in range(WIDTH):
             here = int(provinces[y, x])
-            others = [int(provinces[y, (x + 1) % WIDTH])]
+            other_x = (x + 1) % WIDTH
+            others = [(int(provinces[y, other_x]), other_x, y)]
             if y + 1 < HEIGHT:
-                others.append(int(provinces[y + 1, x]))
-            for other in others:
+                others.append((int(provinces[y + 1, x]), x, y + 1))
+            for other, neighbour_x, neighbour_y in others:
                 if here != other and here and other:
                     a, b = record_by_id[here], record_by_id[other]
                     if a["land"] != b["land"]:
                         if a["land"]:
                             a["coastal"] = True
+                            a.setdefault("port_sea", other)
+                            a.setdefault("port_x", x)
+                            a.setdefault("port_y", y)
                         if b["land"]:
                             b["coastal"] = True
+                            b.setdefault("port_sea", here)
+                            b.setdefault("port_x", neighbour_x)
+                            b.setdefault("port_y", neighbour_y)
     return provinces, records
 
 
@@ -430,7 +437,18 @@ def write_map_images(provinces: np.ndarray, records: list[dict], land: np.ndarra
     for i in range(256):
         palette.extend((i, i, i))
     save_indexed(MAP / "terrain.bmp", terrain, palette)
-    save_indexed(MAP / "cities.bmp", terrain, palette)
+    # No decorative city meshes in the lite build. A zero-filled source plus
+    # a valid cities.txt header keeps the engine's city loader well-defined.
+    cities = np.zeros((HEIGHT, WIDTH), dtype=np.uint8)
+    save_indexed(MAP / "cities.bmp", cities, palette)
+
+    # HOI4 expects a tree-density bitmap at the engine's 1650:5632 scale.
+    # Keep it empty in the lite map: forests are represented by terrain while
+    # omitting thousands of decorative 3D objects on low-end systems.
+    tree_width = round(WIDTH * 1650 / 5632)
+    tree_height = round(HEIGHT * 600 / 2048)
+    trees = np.zeros((tree_height, tree_width), dtype=np.uint8)
+    save_indexed(MAP / "trees.bmp", trees, palette)
 
     # HOI4 validates the exact semantic river palette, even on maps without
     # drawn rivers. Unused slots retain the engine's near-black marker colour.
@@ -588,10 +606,14 @@ def write_strategic_regions(records: list[dict]) -> None:
     groups: dict[int, list[int]] = defaultdict(list)
     for record in records:
         groups[strategic_region_for(record)].append(record["id"])
+    region_names = [
+        "Western Europe", "Western Mediterranean", "Central Europe",
+        "Aegean and Central Mediterranean", "Pontic Lands", "Eastern Mediterranean",
+        "Caspian and Steppe", "Iran and Arabia",
+    ]
     names = {
-        901: "Western Europe", 902: "Western Mediterranean", 903: "Central Europe",
-        904: "Aegean and Central Mediterranean", 905: "Pontic Lands", 906: "Eastern Mediterranean",
-        907: "Caspian and Steppe", 908: "Iran and Arabia",
+        STRATEGIC_REGION_BASE + offset: name
+        for offset, name in enumerate(region_names)
     }
     for region_id, province_ids in sorted(groups.items()):
         text = (
@@ -746,15 +768,26 @@ def write_map_text(records: list[dict], state_data: list[dict]) -> None:
         'terrain = "terrain.bmp"\n'
         'rivers = "rivers.bmp"\n'
         'heightmap = "heightmap.bmp"\n'
+        'tree_definition = "trees.bmp"\n'
         'continent = "continent.txt"\n'
         'adjacency_rules = "adjacency_rules.txt"\n'
         'adjacencies = "adjacencies.csv"\n'
         'ambient_object = "ambient_object.txt"\n'
-        'seasons = "seasons.txt"\n',
+        'seasons = "seasons.txt"\n'
+        '\n'
+        'tree = { 3 4 7 10 }\n',
         encoding="utf-8",
     )
     (MAP / "continent.txt").write_text(
         "continents = { europe africa asia middle_east north_america south_america australia }\n",
+        encoding="utf-8",
+    )
+    (MAP / "colors.txt").write_text(
+        "\n".join(
+            f"color = {{ {48 + (index * 73) % 176} {48 + (index * 109) % 176} {48 + (index * 151) % 176} }}"
+            for index in range(512)
+        )
+        + "\n",
         encoding="utf-8",
     )
     (MAP / "adjacencies.csv").write_text(
@@ -766,11 +799,32 @@ def write_map_text(records: list[dict], state_data: list[dict]) -> None:
     (MAP / "ambient_object.txt").write_text("# Intentionally empty for performance.\n", encoding="utf-8")
     (MAP / "positions.txt").write_text("", encoding="utf-8")
     (MAP / "railways.txt").write_text("", encoding="utf-8")
-    (MAP / "buildings.txt").write_text("", encoding="utf-8")
-    (MAP / "unitstacks.txt").write_text("", encoding="utf-8")
+    province_state = {
+        province_id: state["id"]
+        for state in state_data
+        for province_id in state["provinces"]
+    }
+    (MAP / "buildings.txt").write_text(
+        "\n".join(
+            f'{province_state[record["id"]]};naval_base_spawn;{record["port_x"]:.2f};10.00;'
+            f'{HEIGHT - 1 - record["port_y"]:.2f};0.00;{record["id"]}'
+            for record in records
+            if record["coastal"]
+        ),
+        encoding="utf-8",
+    )
+    (MAP / "unitstacks.txt").write_text(
+        "\n".join(
+            f'{record["id"]};0;{record["x"]:.2f};10.00;{HEIGHT - 1 - record["y"]:.2f};0.00;0.00'
+            for record in records
+            if record["land"]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     region_points: dict[int, list[tuple[float, float]]] = defaultdict(list)
     for record in records:
-        region_points[strategic_region_for(record)].append((record["x"], HEIGHT - record["y"]))
+        region_points[strategic_region_for(record)].append((record["x"], HEIGHT - 1 - record["y"]))
     weather_positions = []
     for region_id, points in sorted(region_points.items()):
         x = sum(point[0] for point in points) / len(points)
@@ -784,7 +838,12 @@ def write_map_text(records: list[dict], state_data: list[dict]) -> None:
         "autumn = { start_date=00.09.16 end_date=00.11.30 }\n",
         encoding="utf-8",
     )
-    (MAP / "cities.txt").write_text("", encoding="utf-8")
+    (MAP / "cities.txt").write_text(
+        'types_source = "map/cities.bmp"\n'
+        "pixel_step_x = 2\n"
+        "pixel_step_y = 2\n",
+        encoding="utf-8",
+    )
     (MAP / "supply_nodes.txt").write_text(
         "\n".join(f"1 {state['capital_province']}" for state in state_data if state["seed"].importance >= 4) + "\n",
         encoding="utf-8",

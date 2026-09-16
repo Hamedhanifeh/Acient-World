@@ -87,6 +87,33 @@ def main() -> int:
     if 'path="mod/Ancient_World_Lite"' not in outer:
         issues.append("outer descriptor has an unexpected launcher path")
 
+    required_replace_paths = {
+        "common/ai_strategy",
+        "common/ai_strategy_plans",
+        "common/bookmarks",
+        "common/on_actions",
+        "history/countries",
+        "history/diplomacy",
+        "history/states",
+        "history/units",
+        "map",
+        "map/strategicregions",
+    }
+    unsafe_replace_paths = {
+        "common/country_tags",
+        "common/decisions",
+        "common/national_focus",
+        "common/technologies",
+        "events",
+    }
+    for label, contents in (("inner", descriptor), ("outer", outer)):
+        replace_paths = set(re.findall(r'(?m)^replace_path="([^"]+)"', contents))
+        for path in sorted(required_replace_paths - replace_paths):
+            issues.append(f"{label} descriptor lacks required replace_path: {path}")
+        for path in sorted(unsafe_replace_paths & replace_paths):
+            issues.append(f"{label} descriptor uses unsafe replace_path: {path}")
+
+
     text_suffixes = {".txt", ".gfx", ".mod", ".yml"}
     for path in list(MOD.rglob("*")) + [OUTER_DESCRIPTOR]:
         if path.is_file() and path.suffix.lower() in text_suffixes:
@@ -175,9 +202,9 @@ def main() -> int:
 
     map_dir = MOD / "map"
     required_map_files = {
-        "default.map", "definition.csv", "provinces.bmp", "terrain.bmp",
+        "buildings.txt", "colors.txt", "default.map", "definition.csv", "provinces.bmp", "terrain.bmp",
         "rivers.bmp", "heightmap.bmp", "world_normal.bmp", "continent.txt",
-        "adjacencies.csv", "supply_nodes.txt",
+        "adjacencies.csv", "supply_nodes.txt", "trees.bmp", "unitstacks.txt",
     }
     for filename in sorted(required_map_files):
         if not (map_dir / filename).is_file():
@@ -199,9 +226,40 @@ def main() -> int:
 
     definition = map_dir / "definition.csv"
     if definition.is_file():
-        province_count = sum(1 for line in definition.read_text(encoding="utf-8-sig").splitlines() if line.strip()) - 1
+        definition_rows = [
+            line.split(";")
+            for line in definition.read_text(encoding="utf-8-sig").splitlines()
+            if line.strip()
+        ]
+        province_rows = [row for row in definition_rows if row[0].isdigit() and int(row[0]) > 0]
+        province_count = len(province_rows)
         if province_count != compatibility["expected_province_count"]:
             issues.append(f"expected {compatibility['expected_province_count']} provinces, found {province_count}")
+        province_ids = {int(row[0]) for row in province_rows}
+        if province_ids != set(range(1, province_count + 1)):
+            issues.append("province ids are not contiguous from 1")
+        coastal_ids = {int(row[0]) for row in province_rows if row[5] == "true"}
+        building_lines = (map_dir / "buildings.txt").read_text(encoding="utf-8-sig").splitlines()
+        if (map_dir / "buildings.txt").read_bytes().endswith((b"\n", b"\r")):
+            issues.append("buildings.txt must not end with a blank parser row")
+        port_rows = [line.split(";") for line in building_lines if ";naval_base_spawn;" in line]
+        port_ids = {int(row[6]) for row in port_rows if len(row) == 7}
+        if port_ids != coastal_ids:
+            issues.append("coastal provinces do not exactly match naval-base spawn positions")
+        for row in port_rows:
+            if len(row) != 7 or not 1 <= int(row[0]) <= compatibility["expected_state_count"]:
+                issues.append(f"invalid naval-base spawn row: {';'.join(row)}")
+
+    strategic_ids: set[int] = set()
+    for path in sorted((map_dir / "strategicregions").glob("*.txt")):
+        text = path.read_text(encoding="utf-8-sig")
+        match = re.search(r"(?m)^\s*id\s*=\s*(\d+)\s*$", text)
+        if not match:
+            issues.append(f"missing strategic-region id: {path.name}")
+            continue
+        strategic_ids.add(int(match.group(1)))
+    if strategic_ids != set(range(1, len(strategic_ids) + 1)):
+        issues.append("strategic-region ids are not contiguous from 1")
 
     state_count = len(list((MOD / "history" / "states").glob("*.txt")))
     if state_count != compatibility["expected_state_count"]:
