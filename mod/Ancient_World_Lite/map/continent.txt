@@ -1,0 +1,1 @@
+continents = { europe africa asia middle_east north_america south_america australia }

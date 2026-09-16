@@ -1,0 +1,20 @@
+capital = 33
+set_politics = { ruling_party = neutrality elections_allowed = no }
+set_popularities = { neutrality = 100 }
+set_technology = {
+	awl_levy_arms = 1
+	awl_field_panoply = 1
+	awl_missile_levies = 1
+	awl_long_spear_wall = 1
+	awl_siege_parties = 1
+	awl_camp_support = 1
+	awl_supply_wagons = 1
+}
+create_country_leader = {
+	name = "Council of Sidon"
+	desc = "AWL_PHO_LEADER_DESC"
+	expire = "300.1.1"
+	ideology = despotism
+	traits = { }
+}
+set_oob = "PHO_274"

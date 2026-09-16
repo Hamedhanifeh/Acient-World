@@ -1,0 +1,16 @@
+state = {
+	id = 15
+	name = "STATE_15"
+	manpower = 295000
+	state_category = rural
+	history = {
+		owner = LBY
+		add_core_of = LBY
+		buildings = {
+			infrastructure = 1
+		}
+		victory_points = { 349 2 }
+	}
+	provinces = { 333 336 347 348 349 350 385 386 387 388 389 419 420 421 422 423 452 453 454 455 }
+	local_supplies = 0.25
+}

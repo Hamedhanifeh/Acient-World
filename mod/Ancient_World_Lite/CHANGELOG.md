@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.0
+
+- Added a lightweight 1024x512 regional map covering Europe, North Africa and the Middle East
+- Added the historical spring 480 BCE scenario using 274 AUC as the engine-safe calendar
+- Added 478 provinces, 46 states, 8 strategic regions and 19 ancient polities
+- Split Athens, Sparta and Thebes into separate Hellenic League members
+- Added Achaemenid subjects in Ionia, Phoenicia, Egypt and Cyprus
+- Added a Spartan focus tree and expanded the scenario to 24 custom focuses
+- Added custom bookmark, event, focus, equipment and Leonidas artwork
+- Replaced conflicting country tags and corrected visible ancient terminology
+- Added deterministic map generation, geometry repair and engine-compatible weather data
+- Verified a stable full load on HOI4 1.19.0.0.5a1c
+
 ## 0.3.0
 
 - Added compact custom national-focus trees for the Achaemenid Empire and Hellenic League

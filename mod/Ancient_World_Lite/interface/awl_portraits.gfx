@@ -8,4 +8,9 @@ spriteTypes = {
 		name = "GFX_portrait_awl_themistocles"
 		texturefile = "gfx/leaders/AWL/Portrait_Themistocles.dds"
 	}
+
+	spriteType = {
+		name = "GFX_portrait_awl_leonidas"
+		texturefile = "gfx/leaders/AWL/Portrait_Leonidas_I.dds"
+	}
 }

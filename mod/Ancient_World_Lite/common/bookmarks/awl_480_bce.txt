@@ -1,0 +1,29 @@
+bookmarks = {
+	bookmark = {
+		name = "AWL_BOOKMARK_480_NAME"
+		desc = "AWL_BOOKMARK_480_DESC"
+		date = 274.4.1.12
+		picture = "GFX_awl_select_date_480"
+		default_country = "AEM"
+		default = yes
+
+		AEM = {
+			history = "AWL_AEM_BOOKMARK_DESC"
+			ideology = neutrality
+			ideas = { awl_satrapal_system awl_ancient_logistics }
+			focuses = { awl_aem_king_of_kings awl_aem_royal_road awl_aem_bridge_hellespont }
+		}
+		ATH = {
+			history = "AWL_ATH_BOOKMARK_DESC"
+			ideology = neutrality
+			ideas = { awl_greek_city_states awl_athenian_fleet }
+			focuses = { awl_ath_themistoclean_strategy awl_ath_walls_of_wood awl_ath_salamis }
+		}
+		LAC = {
+			history = "AWL_SPA_BOOKMARK_DESC"
+			ideology = neutrality
+			ideas = { awl_spartan_discipline awl_ancient_logistics }
+			focuses = { awl_spa_gerousia_decides awl_spa_hold_thermopylae awl_spa_plataea }
+		}
+	}
+}

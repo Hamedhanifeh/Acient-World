@@ -1,0 +1,18 @@
+state = {
+	id = 32
+	name = "STATE_32"
+	manpower = 94000
+	state_category = rural
+	history = {
+		owner = KPR
+		add_core_of = KPR
+		buildings = {
+			infrastructure = 1
+			arms_factory = 1
+			dockyard = 1
+		}
+		victory_points = { 302 3 }
+	}
+	provinces = { 302 320 }
+	local_supplies = 0.30
+}

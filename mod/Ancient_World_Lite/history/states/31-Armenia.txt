@@ -1,0 +1,18 @@
+state = {
+	id = 31
+	name = "STATE_31"
+	manpower = 130000
+	state_category = rural
+	history = {
+		owner = AEM
+		add_core_of = AEM
+		buildings = {
+			infrastructure = 1
+			arms_factory = 1
+			dockyard = 1
+		}
+		victory_points = { 222 3 }
+	}
+	provinces = { 221 222 223 276 277 }
+	local_supplies = 0.30
+}

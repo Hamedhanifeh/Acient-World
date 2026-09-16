@@ -1,10 +1,10 @@
 equipments = {
 
 	mechanized_equipment = {
-		year = 1936
+		year = 274
 
 		is_archetype = yes
-		picture = archetype_motorized_equipment
+		picture = awl_war_chariot
 		is_buildable = no
 		type = {
 			#infantry #Removing inf type
@@ -47,18 +47,18 @@ equipments = {
 		supply_truck = no
 	}
 
-	# ~1941
+	# Light war chariots
 	mechanized_equipment_1 = {
-		year = 1940
+		year = 274
 
 		archetype = mechanized_equipment
 		priority = 40
 		visual_level = 0
 	}
 
-	# ~1943
+	# Reinforced war chariots
 	mechanized_equipment_2 = {
-		year = 1942
+		year = 276
 
 		archetype = mechanized_equipment
 		parent = mechanized_equipment_1
@@ -82,9 +82,9 @@ equipments = {
 		}
 	}
 
-	# ~1945
+	# Royal war chariots
 	mechanized_equipment_3 = {
-		year = 1944
+		year = 278
 
 		archetype = mechanized_equipment
 		parent = mechanized_equipment_2

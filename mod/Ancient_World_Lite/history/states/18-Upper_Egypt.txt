@@ -1,0 +1,18 @@
+state = {
+	id = 18
+	name = "STATE_18"
+	manpower = 226000
+	state_category = rural
+	history = {
+		owner = KMT
+		add_core_of = KMT
+		buildings = {
+			infrastructure = 1
+			arms_factory = 1
+			dockyard = 1
+		}
+		victory_points = { 392 3 }
+	}
+	provinces = { 374 390 391 392 411 424 425 426 427 456 457 458 459 }
+	local_supplies = 0.30
+}

@@ -1,0 +1,18 @@
+state = {
+	id = 27
+	name = "STATE_27"
+	manpower = 112000
+	state_category = town
+	history = {
+		owner = ION
+		add_core_of = ION
+		buildings = {
+			infrastructure = 1
+			arms_factory = 2
+			dockyard = 1
+		}
+		victory_points = { 273 5 }
+	}
+	provinces = { 273 }
+	local_supplies = 0.40
+}

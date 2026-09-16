@@ -1,0 +1,16 @@
+state = {
+	id = 43
+	name = "STATE_43"
+	manpower = 163000
+	state_category = rural
+	history = {
+		owner = SCY
+		add_core_of = SCY
+		buildings = {
+			infrastructure = 1
+		}
+		victory_points = { 181 2 }
+	}
+	provinces = { 147 148 149 150 180 181 182 183 226 }
+	local_supplies = 0.25
+}

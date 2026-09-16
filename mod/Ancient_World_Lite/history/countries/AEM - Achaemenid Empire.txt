@@ -1,0 +1,25 @@
+capital = 39
+set_politics = { ruling_party = neutrality elections_allowed = no }
+set_popularities = { neutrality = 100 }
+set_technology = {
+	awl_levy_arms = 1
+	awl_field_panoply = 1
+	awl_missile_levies = 1
+	awl_long_spear_wall = 1
+	awl_siege_parties = 1
+	awl_camp_support = 1
+	awl_supply_wagons = 1
+}
+create_country_leader = {
+	name = "Xerxes I"
+	desc = "AWL_XERXES_DESC"
+			picture = GFX_portrait_awl_xerxes
+	expire = "300.1.1"
+	ideology = despotism
+	traits = { }
+}
+set_oob = "AEM_274"
+set_autonomy = { target = ION autonomous_state = autonomy_puppet }
+set_autonomy = { target = PHO autonomous_state = autonomy_puppet }
+set_autonomy = { target = KMT autonomous_state = autonomy_puppet }
+set_autonomy = { target = KPR autonomous_state = autonomy_puppet }

@@ -1,0 +1,4 @@
+winter = { start_date=00.12.01 end_date=00.02.15 }
+spring = { start_date=00.02.16 end_date=00.05.15 }
+summer = { start_date=00.05.16 end_date=00.09.15 }
+autumn = { start_date=00.09.16 end_date=00.11.30 }

@@ -114,7 +114,7 @@ def main() -> int:
     focus_path = MOD / "common" / "national_focus" / "awl_focus_trees.txt"
     focus_text = focus_path.read_text(encoding="utf-8-sig")
     focus_ids = re.findall(
-        r"(?m)^\s*id\s*=\s*(awl_(?:per|gre)_[a-z0-9_]+)\s*$", focus_text
+        r"(?m)^\s*id\s*=\s*(awl_(?:aem|ath|spa)_[a-z0-9_]+)\s*$", focus_text
     )
     expected_focuses = compatibility["expected_focus_count"]
     if len(focus_ids) != expected_focuses or len(set(focus_ids)) != expected_focuses:
@@ -123,7 +123,7 @@ def main() -> int:
         if focus_id not in localisation_keys or f"{focus_id}_desc" not in localisation_keys:
             issues.append(f"missing focus localisation: {focus_id}")
     for reference in re.findall(
-        r"focus\s*=\s*(awl_(?:per|gre)_[a-z0-9_]+)", focus_text
+        r"focus\s*=\s*(awl_(?:aem|ath|spa)_[a-z0-9_]+)", focus_text
     ):
         if reference not in focus_ids:
             issues.append(f"focus prerequisite refers to missing id: {reference}")
@@ -165,6 +165,65 @@ def main() -> int:
     expected_equipment = compatibility["expected_equipment_object_count"]
     if len(equipment_objects) != expected_equipment:
         issues.append(f"expected {expected_equipment} equipment objects, found {len(equipment_objects)}")
+
+    for path in equipment_files:
+        text = path.read_text(encoding="utf-8-sig")
+        for value in re.findall(r"(?m)^\s*year\s*=\s*(\d+)\s*$", text):
+            year = int(value)
+            if not 250 <= year <= 300:
+                issues.append(f"equipment year outside ancient campaign range in {path.name}: {year}")
+
+    map_dir = MOD / "map"
+    required_map_files = {
+        "default.map", "definition.csv", "provinces.bmp", "terrain.bmp",
+        "rivers.bmp", "heightmap.bmp", "world_normal.bmp", "continent.txt",
+        "adjacencies.csv", "supply_nodes.txt",
+    }
+    for filename in sorted(required_map_files):
+        if not (map_dir / filename).is_file():
+            issues.append(f"missing custom map file: {filename}")
+
+    expected_dimensions = compatibility["expected_map_dimensions"]
+    for filename in ("provinces.bmp", "terrain.bmp", "rivers.bmp", "heightmap.bmp"):
+        path = map_dir / filename
+        if not path.is_file():
+            continue
+        raw = path.read_bytes()
+        if raw[:2] != b"BM" or len(raw) < 26:
+            issues.append(f"invalid BMP map file: {filename}")
+            continue
+        width = struct.unpack_from("<i", raw, 18)[0]
+        height = abs(struct.unpack_from("<i", raw, 22)[0])
+        if (width, height) != (expected_dimensions["width"], expected_dimensions["height"]):
+            issues.append(f"map dimension mismatch for {filename}: {(width, height)}")
+
+    definition = map_dir / "definition.csv"
+    if definition.is_file():
+        province_count = sum(1 for line in definition.read_text(encoding="utf-8-sig").splitlines() if line.strip()) - 1
+        if province_count != compatibility["expected_province_count"]:
+            issues.append(f"expected {compatibility['expected_province_count']} provinces, found {province_count}")
+
+    state_count = len(list((MOD / "history" / "states").glob("*.txt")))
+    if state_count != compatibility["expected_state_count"]:
+        issues.append(f"expected {compatibility['expected_state_count']} states, found {state_count}")
+
+    tags_path = MOD / "common" / "country_tags" / "00_awl_countries.txt"
+    country_count = 0
+    if tags_path.is_file():
+        country_count = len(re.findall(r"(?m)^[A-Z0-9]{3}\s*=", tags_path.read_text(encoding="utf-8-sig")))
+    if country_count != compatibility["expected_country_count"]:
+        issues.append(f"expected {compatibility['expected_country_count']} countries, found {country_count}")
+
+    defines_path = MOD / "common" / "defines" / "awl_defines.lua"
+    defines_text = defines_path.read_text(encoding="utf-8-sig") if defines_path.is_file() else ""
+    if compatibility["internal_start_date"] not in defines_text:
+        issues.append("ancient campaign start date is missing from defines")
+
+    custom_gfx = MOD / "interface" / "awl_graphics.gfx"
+    custom_gfx_text = custom_gfx.read_text(encoding="utf-8-sig") if custom_gfx.is_file() else ""
+    for sprite in ("GFX_awl_focus_weapons", "GFX_awl_focus_siege", "GFX_awl_focus_road", "GFX_awl_focus_fleet", "GFX_awl_focus_authority"):
+        if sprite not in custom_gfx_text:
+            issues.append(f"missing custom focus sprite: {sprite}")
 
     for filename, expected in compatibility["expected_portraits"].items():
         path = MOD / "gfx" / "leaders" / "AWL" / filename

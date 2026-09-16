@@ -1,0 +1,16 @@
+division_template = {
+	name = "Hoplite Taxis"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+	}
+}
+units = {
+	division = {
+		name = "Syracusan Host 1"
+		location = 244
+		division_template = "Hoplite Taxis"
+		start_experience_factor = 0.15
+	}
+}

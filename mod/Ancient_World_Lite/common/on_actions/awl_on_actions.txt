@@ -26,22 +26,27 @@ on_actions = {
 
 			if = {
 				limit = {
-					NOT = { has_global_flag = awl_v03_initialized }
+					NOT = { has_global_flag = awl_v04_initialized }
 				}
 
-				set_global_flag = awl_v03_initialized
+				set_global_flag = awl_v04_initialized
 
 				every_country = {
 					limit = { exists = yes }
 
 					if = {
-						limit = { tag = PER }
+						limit = { tag = AEM }
 						country_event = { id = awl.10 hours = 2 }
 					}
 
 					if = {
-						limit = { tag = GRE }
+						limit = { tag = ATH }
 						country_event = { id = awl.20 hours = 2 }
+					}
+
+					if = {
+						limit = { tag = LAC }
+						country_event = { id = awl.30 hours = 2 }
 					}
 				}
 			}

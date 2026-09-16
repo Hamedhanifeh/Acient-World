@@ -1,0 +1,74 @@
+spriteTypes = {
+	spriteType = { name = "GFX_awl_select_date_480" texturefile = "gfx/interface/awl_select_date_480.dds" }
+	spriteType = { name = "GFX_report_event_awl_greco_persian_war" texturefile = "gfx/event_pictures/awl_greco_persian_war.dds" }
+
+	spriteType = { name = "GFX_awl_melee_weapons_medium" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }
+	spriteType = { name = "GFX_awl_missile_troops_medium" texturefile = "gfx/interface/equipment/awl_missile_troops.dds" }
+	spriteType = { name = "GFX_awl_siege_train_medium" texturefile = "gfx/interface/equipment/awl_siege_train.dds" }
+	spriteType = { name = "GFX_awl_war_chariot_medium" texturefile = "gfx/interface/equipment/awl_war_chariot.dds" }
+	spriteType = { name = "GFX_awl_supply_wagons_medium" texturefile = "gfx/interface/equipment/awl_supply_wagons.dds" }
+	spriteType = { name = "GFX_awl_camp_equipment_medium" texturefile = "gfx/interface/equipment/awl_camp_equipment.dds" }
+	spriteType = { name = "GFX_awl_levy_arms_medium" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }
+	spriteType = { name = "GFX_awl_field_panoply_medium" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }
+	spriteType = { name = "GFX_awl_standardized_iron_medium" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }
+	spriteType = { name = "GFX_awl_elite_panoply_medium" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }
+	spriteType = { name = "GFX_awl_missile_levies_medium" texturefile = "gfx/interface/equipment/awl_missile_troops.dds" }
+	spriteType = { name = "GFX_awl_composite_bow_contingents_medium" texturefile = "gfx/interface/equipment/awl_missile_troops.dds" }
+	spriteType = { name = "GFX_awl_royal_archers_medium" texturefile = "gfx/interface/equipment/awl_missile_troops.dds" }
+	spriteType = { name = "GFX_awl_long_spear_wall_medium" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }
+	spriteType = { name = "GFX_awl_reinforced_spear_wall_medium" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }
+	spriteType = { name = "GFX_awl_elite_spear_wall_medium" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }
+	spriteType = { name = "GFX_awl_siege_parties_medium" texturefile = "gfx/interface/equipment/awl_siege_train.dds" }
+	spriteType = { name = "GFX_awl_covered_rams_medium" texturefile = "gfx/interface/equipment/awl_siege_train.dds" }
+	spriteType = { name = "GFX_awl_great_siege_train_medium" texturefile = "gfx/interface/equipment/awl_siege_train.dds" }
+	spriteType = { name = "GFX_awl_camp_support_medium" texturefile = "gfx/interface/equipment/awl_camp_equipment.dds" }
+	spriteType = { name = "GFX_awl_war_chariots_medium" texturefile = "gfx/interface/equipment/awl_war_chariot.dds" }
+	spriteType = { name = "GFX_awl_royal_chariots_medium" texturefile = "gfx/interface/equipment/awl_war_chariot.dds" }
+
+	spriteType = { name = "GFX_awl_focus_weapons" texturefile = "gfx/interface/goals/awl_focus_weapons.dds" }
+	spriteType = { name = "GFX_awl_focus_siege" texturefile = "gfx/interface/goals/awl_focus_siege.dds" }
+	spriteType = { name = "GFX_awl_focus_road" texturefile = "gfx/interface/goals/awl_focus_road.dds" }
+	spriteType = { name = "GFX_awl_focus_fleet" texturefile = "gfx/interface/goals/awl_focus_fleet.dds" }
+	spriteType = { name = "GFX_awl_focus_authority" texturefile = "gfx/interface/goals/awl_focus_authority.dds" }
+
+	SpriteType = {
+		name = "GFX_awl_focus_weapons_shine"
+		texturefile = "gfx/interface/goals/awl_focus_weapons.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = { animationmaskfile = "gfx/interface/goals/awl_focus_weapons.dds" animationtexturefile = "gfx/interface/goals/shine_overlay.dds" animationrotation = -90.0 animationlooping = no animationtime = 0.75 animationdelay = 0 animationblendmode = "add" animationtype = "scrolling" }
+	}
+	SpriteType = {
+		name = "GFX_awl_focus_siege_shine"
+		texturefile = "gfx/interface/goals/awl_focus_siege.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = { animationmaskfile = "gfx/interface/goals/awl_focus_siege.dds" animationtexturefile = "gfx/interface/goals/shine_overlay.dds" animationrotation = -90.0 animationlooping = no animationtime = 0.75 animationdelay = 0 animationblendmode = "add" animationtype = "scrolling" }
+	}
+	SpriteType = {
+		name = "GFX_awl_focus_road_shine"
+		texturefile = "gfx/interface/goals/awl_focus_road.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = { animationmaskfile = "gfx/interface/goals/awl_focus_road.dds" animationtexturefile = "gfx/interface/goals/shine_overlay.dds" animationrotation = -90.0 animationlooping = no animationtime = 0.75 animationdelay = 0 animationblendmode = "add" animationtype = "scrolling" }
+	}
+	SpriteType = {
+		name = "GFX_awl_focus_fleet_shine"
+		texturefile = "gfx/interface/goals/awl_focus_fleet.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = { animationmaskfile = "gfx/interface/goals/awl_focus_fleet.dds" animationtexturefile = "gfx/interface/goals/shine_overlay.dds" animationrotation = -90.0 animationlooping = no animationtime = 0.75 animationdelay = 0 animationblendmode = "add" animationtype = "scrolling" }
+	}
+	SpriteType = {
+		name = "GFX_awl_focus_authority_shine"
+		texturefile = "gfx/interface/goals/awl_focus_authority.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = { animationmaskfile = "gfx/interface/goals/awl_focus_authority.dds" animationtexturefile = "gfx/interface/goals/shine_overlay.dds" animationrotation = -90.0 animationlooping = no animationtime = 0.75 animationdelay = 0 animationblendmode = "add" animationtype = "scrolling" }
+	}
+
+	spriteType = { name = "GFX_idea_awl_ancient_logistics" texturefile = "gfx/interface/equipment/awl_supply_wagons.dds" }
+	spriteType = { name = "GFX_idea_awl_satrapal_system" texturefile = "gfx/interface/goals/awl_focus_authority.dds" }
+	spriteType = { name = "GFX_idea_awl_royal_road" texturefile = "gfx/interface/equipment/awl_supply_wagons.dds" }
+	spriteType = { name = "GFX_idea_awl_immortals" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }
+	spriteType = { name = "GFX_idea_awl_phoenician_fleet" texturefile = "gfx/interface/goals/awl_focus_fleet.dds" }
+	spriteType = { name = "GFX_idea_awl_greek_city_states" texturefile = "gfx/interface/goals/awl_focus_authority.dds" }
+	spriteType = { name = "GFX_idea_awl_hoplite_reform" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }
+	spriteType = { name = "GFX_idea_awl_athenian_fleet" texturefile = "gfx/interface/goals/awl_focus_fleet.dds" }
+	spriteType = { name = "GFX_idea_awl_spartan_discipline" texturefile = "gfx/interface/equipment/awl_melee_weapons.dds" }
+}

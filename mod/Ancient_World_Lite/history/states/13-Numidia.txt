@@ -1,0 +1,16 @@
+state = {
+	id = 13
+	name = "STATE_13"
+	manpower = 115000
+	state_category = rural
+	history = {
+		owner = PUN
+		add_core_of = PUN
+		buildings = {
+			infrastructure = 1
+		}
+		victory_points = { 295 2 }
+	}
+	provinces = { 295 298 310 311 346 }
+	local_supplies = 0.25
+}

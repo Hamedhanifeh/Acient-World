@@ -1,0 +1,1 @@
+# No artificial canals or scripted straits in the lite map.

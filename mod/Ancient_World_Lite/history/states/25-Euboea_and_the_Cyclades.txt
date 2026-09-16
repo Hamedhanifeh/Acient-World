@@ -1,0 +1,18 @@
+state = {
+	id = 25
+	name = "STATE_25"
+	manpower = 82000
+	state_category = rural
+	history = {
+		owner = ATH
+		add_core_of = ATH
+		buildings = {
+			infrastructure = 1
+			arms_factory = 1
+			dockyard = 1
+		}
+		victory_points = { 292 3 }
+	}
+	provinces = { 292 }
+	local_supplies = 0.30
+}

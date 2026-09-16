@@ -10,7 +10,7 @@ ideas = {
 			}
 
 			removal_cost = -1
-			picture = generic_army_problems
+			picture = awl_ancient_logistics
 
 			modifier = {
 				army_speed_factor = -0.15
@@ -20,10 +20,10 @@ ideas = {
 		}
 
 		awl_satrapal_system = {
-			allowed = { tag = PER }
+			allowed = { tag = AEM }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_army_problems
+			picture = awl_satrapal_system
 			modifier = {
 				political_power_gain = -0.05
 				conscription_factor = 0.05
@@ -31,10 +31,10 @@ ideas = {
 		}
 
 		awl_royal_road = {
-			allowed = { tag = PER }
+			allowed = { tag = AEM }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_army_problems
+			picture = awl_royal_road
 			modifier = {
 				army_speed_factor = 0.05
 				supply_consumption_factor = -0.05
@@ -42,10 +42,10 @@ ideas = {
 		}
 
 		awl_immortals = {
-			allowed = { tag = PER }
+			allowed = { tag = AEM }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_army_problems
+			picture = awl_immortals
 			modifier = {
 				army_org_factor = 0.05
 				special_forces_cap = 0.02
@@ -53,10 +53,10 @@ ideas = {
 		}
 
 		awl_phoenician_fleet = {
-			allowed = { tag = PER }
+			allowed = { tag = AEM }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_army_problems
+			picture = awl_phoenician_fleet
 			modifier = {
 				navy_org_factor = 0.05
 				industrial_capacity_dockyard = 0.05
@@ -64,10 +64,10 @@ ideas = {
 		}
 
 		awl_greek_city_states = {
-			allowed = { tag = GRE }
+			allowed = { OR = { tag = ATH tag = LAC tag = TBE } }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_army_problems
+			picture = awl_greek_city_states
 			modifier = {
 				political_power_gain = -0.05
 				stability_factor = 0.05
@@ -75,10 +75,10 @@ ideas = {
 		}
 
 		awl_hoplite_reform = {
-			allowed = { tag = GRE }
+			allowed = { OR = { tag = ATH tag = LAC tag = TBE tag = ION } }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_army_problems
+			picture = awl_hoplite_reform
 			modifier = {
 				army_defence_factor = 0.08
 				modifier_army_sub_unit_infantry_defence_factor = 0.05
@@ -86,10 +86,10 @@ ideas = {
 		}
 
 		awl_athenian_fleet = {
-			allowed = { tag = GRE }
+			allowed = { tag = ATH }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_army_problems
+			picture = awl_athenian_fleet
 			modifier = {
 				naval_speed_factor = 0.05
 				industrial_capacity_dockyard = 0.05
@@ -97,10 +97,10 @@ ideas = {
 		}
 
 		awl_spartan_discipline = {
-			allowed = { tag = GRE }
+			allowed = { tag = LAC }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			picture = generic_army_problems
+			picture = awl_spartan_discipline
 			modifier = {
 				army_attack_factor = 0.05
 				max_command_power_mult = 0.10

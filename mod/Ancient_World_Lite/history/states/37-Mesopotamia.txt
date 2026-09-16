@@ -1,0 +1,18 @@
+state = {
+	id = 37
+	name = "STATE_37"
+	manpower = 124000
+	state_category = town
+	history = {
+		owner = AEM
+		add_core_of = AEM
+		buildings = {
+			infrastructure = 1
+			arms_factory = 2
+			dockyard = 1
+		}
+		victory_points = { 323 5 }
+	}
+	provinces = { 323 324 }
+	local_supplies = 0.40
+}

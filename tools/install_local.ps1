@@ -27,7 +27,13 @@ $Target = [IO.Path]::GetFullPath((Join-Path $ModRoot "Ancient_World_Lite"))
 if (-not $Target.StartsWith($ModRoot, [StringComparison]::OrdinalIgnoreCase)) {
     throw "Unsafe target path."
 }
+if ((Split-Path -Leaf $Target) -ne "Ancient_World_Lite") {
+    throw "Unexpected mod target name."
+}
 
+if (Test-Path -LiteralPath $Target) {
+    Remove-Item -LiteralPath $Target -Recurse -Force
+}
 New-Item -ItemType Directory -Force -Path $Target | Out-Null
 Copy-Item -Path (Join-Path $Source "*") -Destination $Target -Recurse -Force
 Copy-Item -LiteralPath $Descriptor -Destination (Join-Path $ModRoot "Ancient_World_Lite.mod") -Force
@@ -50,4 +56,3 @@ if ($Problems.Count -gt 0) {
 
 Write-Output "ANCIENT_WORLD_LITE_INSTALL=PASS"
 Write-Output "TARGET=$Target"
-

@@ -1,0 +1,18 @@
+state = {
+	id = 23
+	name = "STATE_23"
+	manpower = 82000
+	state_category = rural
+	history = {
+		owner = TBE
+		add_core_of = TBE
+		buildings = {
+			infrastructure = 1
+			arms_factory = 1
+			dockyard = 1
+		}
+		victory_points = { 270 3 }
+	}
+	provinces = { 270 }
+	local_supplies = 0.30
+}

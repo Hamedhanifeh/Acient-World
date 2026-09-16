@@ -1,0 +1,18 @@
+state = {
+	id = 33
+	name = "STATE_33"
+	manpower = 112000
+	state_category = town
+	history = {
+		owner = PHO
+		add_core_of = PHO
+		buildings = {
+			infrastructure = 1
+			arms_factory = 2
+			dockyard = 1
+		}
+		victory_points = { 321 5 }
+	}
+	provinces = { 321 }
+	local_supplies = 0.40
+}

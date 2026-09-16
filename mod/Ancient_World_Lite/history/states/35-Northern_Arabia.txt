@@ -1,0 +1,16 @@
+state = {
+	id = 35
+	name = "STATE_35"
+	manpower = 115000
+	state_category = rural
+	history = {
+		owner = ARB
+		add_core_of = ARB
+		buildings = {
+			infrastructure = 1
+		}
+		victory_points = { 355 2 }
+	}
+	provinces = { 354 355 356 395 396 }
+	local_supplies = 0.25
+}

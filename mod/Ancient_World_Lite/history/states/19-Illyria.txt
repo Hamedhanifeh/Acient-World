@@ -1,0 +1,16 @@
+state = {
+	id = 19
+	name = "STATE_19"
+	manpower = 103000
+	state_category = rural
+	history = {
+		owner = THR
+		add_core_of = THR
+		buildings = {
+			infrastructure = 1
+		}
+		victory_points = { 213 2 }
+	}
+	provinces = { 173 174 212 213 }
+	local_supplies = 0.25
+}

@@ -1,12 +1,21 @@
 {
   "project": "Ancient World Lite",
-  "mod_version": "0.3.0",
+  "mod_version": "0.4.0",
   "target_game": "Hearts of Iron IV",
   "supported_version": "1.19.*",
   "verified_local_build": "1.19.0.0.5a1c",
   "verified_local_build_name": "Operation Postern",
-  "expected_focus_count": 16,
+  "historical_start": "480 BCE / 274 AUC",
+  "internal_start_date": "274.4.1.12",
+  "expected_focus_count": 24,
   "expected_equipment_object_count": 37,
+  "expected_country_count": 19,
+  "expected_state_count": 46,
+  "expected_province_count": 478,
+  "expected_map_dimensions": {
+    "width": 1024,
+    "height": 512
+  },
   "expected_portraits": {
     "Portrait_Xerxes_I.dds": {
       "width": 156,
@@ -14,6 +23,11 @@
       "bits_per_pixel": 32
     },
     "Portrait_Themistocles.dds": {
+      "width": 156,
+      "height": 210,
+      "bits_per_pixel": 32
+    },
+    "Portrait_Leonidas_I.dds": {
       "width": 156,
       "height": 210,
       "bits_per_pixel": 32

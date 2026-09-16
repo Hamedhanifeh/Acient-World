@@ -1,0 +1,18 @@
+state = {
+	id = 3
+	name = "STATE_3"
+	manpower = 106000
+	state_category = rural
+	history = {
+		owner = CEL
+		add_core_of = CEL
+		buildings = {
+			infrastructure = 1
+			arms_factory = 1
+			dockyard = 1
+		}
+		victory_points = { 207 3 }
+	}
+	provinces = { 170 207 208 }
+	local_supplies = 0.30
+}

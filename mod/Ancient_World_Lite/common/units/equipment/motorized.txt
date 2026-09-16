@@ -1,10 +1,10 @@
 equipments = {
 
 	motorized_equipment = {
-		year = 1936
+		year = 274
 
 		is_archetype = yes
-		picture = archetype_motorized_equipment		
+		picture = awl_supply_wagons
 		is_buildable = no
 		type = {
 			#infantry #Removing inf type 
@@ -33,7 +33,7 @@ equipments = {
 	}
 
 	motorized_equipment_0 = { # Introducing WW1 style trucks
-		year = 1936
+		year = 270
 
 		archetype = motorized_equipment
 		priority = 30
@@ -43,7 +43,7 @@ equipments = {
 	}
 
 	motorized_equipment_1 = {
-		year = 1936
+		year = 274
 
 		archetype = motorized_equipment
 		parent = motorized_equipment_0
@@ -52,10 +52,10 @@ equipments = {
 
 
 	motorbike_equipment = {
-		year = 1938
+		year = 275
 
 		is_archetype = yes
-		picture = archetype_motorized_equipment
+		picture = awl_supply_wagons
 		is_buildable = no
 		type = {
 			motorized

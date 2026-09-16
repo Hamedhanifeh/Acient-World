@@ -1,10 +1,10 @@
 equipments = {
 
 	anti_tank_equipment = {
-		year = 1934
+		year = 274
 
 		is_archetype = yes
-		picture = archetype_anti_tank_equipment		
+		picture = awl_melee_weapons
 		type = { 
 			anti_tank
 			infantry #adding infantry type
@@ -38,7 +38,7 @@ equipments = {
 	}
 
 	anti_tank_equipment_1 = {
-		year = 1936
+		year = 274
 
 		archetype = anti_tank_equipment
 		priority = 90
@@ -46,7 +46,7 @@ equipments = {
 	}
 	
 	anti_tank_equipment_2 = {
-		year = 1940
+		year = 276
 
 		archetype = anti_tank_equipment
 		parent = anti_tank_equipment_1
@@ -63,7 +63,7 @@ equipments = {
 	}
 	
 	anti_tank_equipment_3 = {
-		year = 1943
+		year = 278
 
 		archetype = anti_tank_equipment
 		parent = anti_tank_equipment_2
