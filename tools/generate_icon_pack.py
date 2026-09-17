@@ -219,6 +219,26 @@ FOCUS_ICONS = {
     "awl_spa_lacedaemonian_discipline": ("helmet", "laurel"), "awl_spa_hold_thermopylae": ("shield", "mountain"),
     "awl_spa_fortify_isthmus": ("wall", "mountain"), "awl_spa_delay_great_king": ("torch", "crown"),
     "awl_spa_pausanias_command": ("helmet", "crown"), "awl_spa_plataea": ("sword", "laurel"),
+    "awl_aem_court_at_susa": ("temple", "crown"), "awl_aem_royal_inspectors": ("eye", "tablet"),
+    "awl_aem_tribute_of_nations": ("grain", "crown"), "awl_aem_cappadocian_depots": ("wagon", "mountain"),
+    "awl_aem_canal_of_xerxes": ("ship", "road"), "awl_aem_pontoon_engineers": ("bridge", "tablet"),
+    "awl_aem_guard_of_ten_thousand": ("spears", "laurel"), "awl_aem_persian_cavalry": ("horse", "crown"),
+    "awl_aem_saka_horse_archers": ("bow", "horse"), "awl_aem_carian_counsel": ("eye", "ship"),
+    "awl_aem_secure_euboean_waters": ("ship", "shield"), "awl_aem_thessalian_submission": ("oath", "horse"),
+    "awl_aem_mardonius_plan": ("tablet", "sword"), "awl_aem_burn_athens": ("torch", "temple"),
+    "awl_aem_winter_in_thessaly": ("mountain", "grain"), "awl_aem_plataean_decision": ("sword", "crown"),
+    "awl_rme_consuls_274_auc": ("laurel", "tablet"), "awl_rme_senate_and_people": ("temple", "oath"),
+    "awl_rme_tribunes_of_the_plebs": ("oath", "tablet"), "awl_rme_settle_levy_dispute": ("shield", "oath"),
+    "awl_rme_patrician_authority": ("crown", "column"), "awl_rme_foedus_cassianum": ("oath", "laurel"),
+    "awl_rme_hernican_compact": ("oath", "mountain"), "awl_rme_latin_contingents": ("spears", "oath"),
+    "awl_rme_fabian_command": ("helmet", "laurel"), "awl_rme_hold_the_army_back": ("shield", "eye"),
+    "awl_rme_answer_veientine_cavalry": ("horse", "sword"), "awl_rme_battle_of_veii": ("sword", "wall"),
+    "awl_rme_honor_quintus_fabius": ("laurel", "sword"), "awl_rme_guard_the_cremera": ("wall", "horse"),
+    "awl_rme_fabian_frontier": ("shield", "wall"), "awl_rme_tiber_grain": ("grain", "ship"),
+    "awl_rme_campus_martius": ("spears", "column"), "awl_rme_workshops_of_rome": ("sword", "column"),
+    "awl_rme_fortify_janiculum": ("wall", "mountain"), "awl_rme_road_to_veii": ("road", "wall"),
+    "awl_rme_citizen_army": ("shield", "laurel"), "awl_rme_centurial_muster": ("spears", "tablet"),
+    "awl_rme_field_engineers": ("ram", "road"), "awl_rme_secure_etruscan_frontier": ("wall", "laurel"),
 }
 
 TECH_ICONS = {
@@ -238,6 +258,11 @@ IDEA_ICONS = {
     "awl_phoenician_fleet": ("ship", "crown"), "awl_greek_city_states": ("temple", "oath"),
     "awl_hoplite_reform": ("shield", "spears"), "awl_athenian_fleet": ("ship", "eye"),
     "awl_spartan_discipline": ("helmet", "shield"),
+    "awl_aem_royal_inspectors_idea": ("eye", "tablet"), "awl_aem_grand_army": ("spears", "crown"),
+    "awl_aem_cavalry_arm": ("horse", "bow"), "awl_aem_canal_engineers": ("bridge", "ship"),
+    "awl_aem_carian_counsel_idea": ("eye", "ship"), "awl_rme_consular_command": ("laurel", "helmet"),
+    "awl_rme_citizen_levy": ("shield", "oath"), "awl_rme_latin_alliance": ("oath", "spears"),
+    "awl_rme_fabian_frontier_idea": ("wall", "laurel"), "awl_rme_field_engineering": ("ram", "road"),
 }
 
 DECISION_ICONS = {
@@ -257,6 +282,33 @@ def generate_medallions() -> None:
         save_dds(medallion((33, 32), *motifs, tint=BRONZE), MOD / "gfx/interface/decisions" / f"{name}.dds")
 
 
+def generate_focus_gfx() -> None:
+    lines = ["spriteTypes = {", "\t# Generated registrations for every dedicated focus icon."]
+    for name in FOCUS_ICONS:
+        texture = f"gfx/interface/goals/{name}.dds"
+        lines.append(f'\tspriteType = {{ name = "GFX_{name}" texturefile = "{texture}" }}')
+    lines.append("")
+    for name in FOCUS_ICONS:
+        texture = f"gfx/interface/goals/{name}.dds"
+        lines.append(
+            f'\tSpriteType = {{ name = "GFX_{name}_shine" texturefile = "{texture}" '
+            f'effectFile = "gfx/FX/buttonstate.lua" animation = {{ animationmaskfile = "{texture}" '
+            'animationtexturefile = "gfx/interface/goals/shine_overlay.dds" animationrotation = -90.0 '
+            'animationlooping = no animationtime = 0.75 animationdelay = 0 animationblendmode = "add" '
+            'animationtype = "scrolling" } }'
+        )
+    lines.extend([
+        "",
+        '\t# Ancient decision/category artwork.',
+        '\tspriteType = { name = "GFX_decision_category_awl_war_council" texturefile = "gfx/interface/decisions/awl_war_council.dds" }',
+        '\tspriteType = { name = "GFX_decision_awl_muster_levies" texturefile = "gfx/interface/decisions/awl_muster_levies.dds" }',
+        '\tspriteType = { name = "GFX_decision_awl_siege_preparations" texturefile = "gfx/interface/decisions/awl_siege_preparations.dds" }',
+        '\tspriteType = { name = "GFX_decision_awl_drill_host" texturefile = "gfx/interface/decisions/awl_drill_host.dds" }',
+        "}",
+    ])
+    (MOD / "interface" / "awl_icon_pack.gfx").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def flat_emblem(size: tuple[int, int], primary: str, secondary: str | None, variant: int) -> Image.Image:
     image, draw = canvas(size)
     w, h = size
@@ -270,7 +322,11 @@ def flat_emblem(size: tuple[int, int], primary: str, secondary: str | None, vari
 
 def generate_template_symbols() -> None:
     ids = list(range(44)) + list(range(65, 122))
-    motifs = list(dict.fromkeys([m for pair in FOCUS_ICONS.values() for m in pair]))
+    # Keep the historical symbol assignment stable when new focus motifs are added.
+    motifs = [
+        "tablet", "oath", "shield", "spears", "grain", "road", "wall", "ram", "crown", "laurel",
+        "ship", "bridge", "mountain", "helmet", "eye", "wagon", "temple", "column", "torch", "sword",
+    ]
     large = MOD / "gfx/interface/counters/division_templates_large"
     small = MOD / "gfx/interface/counters/division_templates_small"
     for index, icon_id in enumerate(ids):
@@ -308,6 +364,7 @@ def generate_unit_icons() -> None:
 
 def main() -> None:
     generate_medallions()
+    generate_focus_gfx()
     generate_template_symbols()
     generate_unit_icons()
     count = len(FOCUS_ICONS) + len(TECH_ICONS) + len(IDEA_ICONS) + len(DECISION_ICONS) + 202 + 21

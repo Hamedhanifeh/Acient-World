@@ -106,5 +106,85 @@ ideas = {
 				max_command_power_mult = 0.10
 			}
 		}
+
+		awl_aem_royal_inspectors_idea = {
+			allowed = { tag = AEM }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = awl_aem_royal_inspectors_idea
+			modifier = { political_power_gain = 0.08 stability_factor = 0.03 }
+		}
+
+		awl_aem_grand_army = {
+			allowed = { tag = AEM }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = awl_aem_grand_army
+			modifier = { conscription_factor = 0.08 army_org_factor = 0.03 }
+		}
+
+		awl_aem_cavalry_arm = {
+			allowed = { tag = AEM }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = awl_aem_cavalry_arm
+			modifier = { army_speed_factor = 0.04 army_attack_factor = 0.03 }
+		}
+
+		awl_aem_canal_engineers = {
+			allowed = { tag = AEM }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = awl_aem_canal_engineers
+			modifier = { supply_consumption_factor = -0.05 industrial_capacity_dockyard = 0.05 }
+		}
+
+		awl_aem_carian_counsel_idea = {
+			allowed = { tag = AEM }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = awl_aem_carian_counsel_idea
+			modifier = { navy_org_factor = 0.05 naval_speed_factor = 0.04 }
+		}
+
+		awl_rme_consular_command = {
+			allowed = { tag = RME }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = awl_rme_consular_command
+			modifier = { max_command_power_mult = 0.10 planning_speed = 0.05 }
+		}
+
+		awl_rme_citizen_levy = {
+			allowed = { tag = RME }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = awl_rme_citizen_levy
+			modifier = { conscription_factor = 0.06 army_org_factor = 0.04 }
+		}
+
+		awl_rme_latin_alliance = {
+			allowed = { tag = RME }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = awl_rme_latin_alliance
+			modifier = { stability_factor = 0.04 conscription_factor = 0.04 }
+		}
+
+		awl_rme_fabian_frontier_idea = {
+			allowed = { tag = RME }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = awl_rme_fabian_frontier_idea
+			modifier = { army_defence_factor = 0.06 max_dig_in = 1 }
+		}
+
+		awl_rme_field_engineering = {
+			allowed = { tag = RME }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = awl_rme_field_engineering
+			modifier = { supply_consumption_factor = -0.04 army_speed_factor = 0.03 }
+		}
 	}
 }

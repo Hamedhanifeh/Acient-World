@@ -128,6 +128,153 @@ focus_tree = {
 			add_war_support = 0.10
 		}
 	}
+	focus = {
+		id = awl_aem_court_at_susa
+		icon = GFX_awl_aem_court_at_susa
+		prerequisite = { focus = awl_aem_king_of_kings }
+		x = 5
+		y = 1
+		cost = 4
+		completion_reward = { add_political_power = 60 add_stability = 0.04 }
+	}
+	focus = {
+		id = awl_aem_royal_inspectors
+		icon = GFX_awl_aem_royal_inspectors
+		prerequisite = { focus = awl_aem_court_at_susa }
+		x = 5
+		y = 2
+		cost = 4
+		completion_reward = { add_ideas = awl_aem_royal_inspectors_idea }
+	}
+	focus = {
+		id = awl_aem_tribute_of_nations
+		icon = GFX_awl_aem_tribute_of_nations
+		prerequisite = { focus = awl_aem_royal_inspectors }
+		x = 5
+		y = 3
+		cost = 4
+		completion_reward = { add_political_power = 75 add_offsite_building = { type = industrial_complex level = 1 } }
+	}
+	focus = {
+		id = awl_aem_cappadocian_depots
+		icon = GFX_awl_aem_cappadocian_depots
+		prerequisite = { focus = awl_aem_royal_road }
+		x = 1
+		y = 3
+		cost = 4
+		completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 120 producer = ROOT } army_experience = 8 }
+	}
+	focus = {
+		id = awl_aem_canal_of_xerxes
+		icon = GFX_awl_aem_canal_of_xerxes
+		prerequisite = { focus = awl_aem_cappadocian_depots }
+		x = 1
+		y = 4
+		cost = 4
+		completion_reward = { add_ideas = awl_aem_canal_engineers navy_experience = 10 }
+	}
+	focus = {
+		id = awl_aem_pontoon_engineers
+		icon = GFX_awl_aem_pontoon_engineers
+		prerequisite = { focus = awl_aem_canal_of_xerxes }
+		prerequisite = { focus = awl_aem_bridge_hellespont }
+		x = 2
+		y = 5
+		cost = 4
+		completion_reward = { army_experience = 15 add_war_support = 0.04 }
+	}
+	focus = {
+		id = awl_aem_guard_of_ten_thousand
+		icon = GFX_awl_aem_guard_of_ten_thousand
+		prerequisite = { focus = awl_aem_imperial_contingents }
+		x = 7
+		y = 2
+		cost = 4
+		completion_reward = { add_ideas = awl_aem_grand_army add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 400 producer = ROOT } }
+	}
+	focus = {
+		id = awl_aem_persian_cavalry
+		icon = GFX_awl_aem_persian_cavalry
+		prerequisite = { focus = awl_aem_guard_of_ten_thousand }
+		x = 7
+		y = 3
+		cost = 4
+		completion_reward = { add_ideas = awl_aem_cavalry_arm army_experience = 10 }
+	}
+	focus = {
+		id = awl_aem_saka_horse_archers
+		icon = GFX_awl_aem_saka_horse_archers
+		prerequisite = { focus = awl_aem_persian_cavalry }
+		x = 7
+		y = 4
+		cost = 4
+		completion_reward = { add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 180 producer = ROOT } add_manpower = 8000 }
+	}
+	focus = {
+		id = awl_aem_carian_counsel
+		icon = GFX_awl_aem_carian_counsel
+		prerequisite = { focus = awl_aem_phoenician_squadrons }
+		x = 9
+		y = 3
+		cost = 4
+		completion_reward = { add_ideas = awl_aem_carian_counsel_idea navy_experience = 10 }
+	}
+	focus = {
+		id = awl_aem_secure_euboean_waters
+		icon = GFX_awl_aem_secure_euboean_waters
+		prerequisite = { focus = awl_aem_carian_counsel }
+		x = 9
+		y = 4
+		cost = 4
+		completion_reward = { navy_experience = 20 add_war_support = 0.04 }
+	}
+	focus = {
+		id = awl_aem_thessalian_submission
+		icon = GFX_awl_aem_thessalian_submission
+		prerequisite = { focus = awl_aem_overawe_macedon }
+		x = 4
+		y = 4
+		cost = 4
+		completion_reward = { add_political_power = 50 add_manpower = 7000 }
+	}
+	focus = {
+		id = awl_aem_mardonius_plan
+		icon = GFX_awl_aem_mardonius_plan
+		prerequisite = { focus = awl_aem_thessalian_submission }
+		prerequisite = { focus = awl_aem_pontoon_engineers }
+		x = 4
+		y = 5
+		cost = 4
+		completion_reward = { army_experience = 20 add_war_support = 0.05 }
+	}
+	focus = {
+		id = awl_aem_burn_athens
+		icon = GFX_awl_aem_burn_athens
+		prerequisite = { focus = awl_aem_march_on_hellas }
+		x = 4
+		y = 6
+		cost = 5
+		completion_reward = { add_war_support = 0.08 add_political_power = 40 }
+	}
+	focus = {
+		id = awl_aem_winter_in_thessaly
+		icon = GFX_awl_aem_winter_in_thessaly
+		prerequisite = { focus = awl_aem_mardonius_plan }
+		x = 6
+		y = 6
+		cost = 4
+		completion_reward = { add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = ROOT } add_stability = 0.03 }
+	}
+	focus = {
+		id = awl_aem_plataean_decision
+		icon = GFX_awl_aem_plataean_decision
+		prerequisite = { focus = awl_aem_burn_athens }
+		prerequisite = { focus = awl_aem_winter_in_thessaly }
+		x = 5
+		y = 7
+		cost = 5
+		completion_reward = { army_experience = 25 add_war_support = 0.10 }
+	}
 }
 
 focus_tree = {
@@ -294,5 +441,231 @@ focus_tree = {
 		y = 5
 		cost = 5
 		completion_reward = { add_war_support = 0.15 add_stability = 0.05 }
+	}
+}
+
+focus_tree = {
+	id = awl_roman_focus
+	country = { factor = 0 modifier = { add = 100 tag = RME } }
+	default = no
+
+	focus = {
+		id = awl_rme_consuls_274_auc
+		icon = GFX_awl_rme_consuls_274_auc
+		x = 6
+		y = 0
+		cost = 4
+		completion_reward = { add_ideas = awl_rme_consular_command add_political_power = 50 }
+	}
+	focus = {
+		id = awl_rme_senate_and_people
+		icon = GFX_awl_rme_senate_and_people
+		prerequisite = { focus = awl_rme_consuls_274_auc }
+		x = 3
+		y = 1
+		cost = 4
+		completion_reward = { add_stability = 0.05 add_political_power = 45 }
+	}
+	focus = {
+		id = awl_rme_tribunes_of_the_plebs
+		icon = GFX_awl_rme_tribunes_of_the_plebs
+		prerequisite = { focus = awl_rme_senate_and_people }
+		x = 2
+		y = 2
+		cost = 4
+		completion_reward = { add_stability = 0.06 add_political_power = 35 }
+	}
+	focus = {
+		id = awl_rme_settle_levy_dispute
+		icon = GFX_awl_rme_settle_levy_dispute
+		prerequisite = { focus = awl_rme_tribunes_of_the_plebs }
+		x = 2
+		y = 3
+		cost = 4
+		completion_reward = { add_ideas = awl_rme_citizen_levy add_manpower = 7000 }
+	}
+	focus = {
+		id = awl_rme_patrician_authority
+		icon = GFX_awl_rme_patrician_authority
+		prerequisite = { focus = awl_rme_senate_and_people }
+		x = 4
+		y = 2
+		cost = 4
+		completion_reward = { add_political_power = 70 add_war_support = 0.03 }
+	}
+	focus = {
+		id = awl_rme_foedus_cassianum
+		icon = GFX_awl_rme_foedus_cassianum
+		prerequisite = { focus = awl_rme_senate_and_people }
+		x = 0
+		y = 2
+		cost = 4
+		completion_reward = { add_ideas = awl_rme_latin_alliance add_stability = 0.03 }
+	}
+	focus = {
+		id = awl_rme_hernican_compact
+		icon = GFX_awl_rme_hernican_compact
+		prerequisite = { focus = awl_rme_foedus_cassianum }
+		x = 0
+		y = 3
+		cost = 4
+		completion_reward = { add_political_power = 45 add_manpower = 5000 }
+	}
+	focus = {
+		id = awl_rme_latin_contingents
+		icon = GFX_awl_rme_latin_contingents
+		prerequisite = { focus = awl_rme_hernican_compact }
+		prerequisite = { focus = awl_rme_settle_levy_dispute }
+		x = 1
+		y = 4
+		cost = 4
+		completion_reward = { add_manpower = 10000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 300 producer = ROOT } }
+	}
+	focus = {
+		id = awl_rme_fabian_command
+		icon = GFX_awl_rme_fabian_command
+		prerequisite = { focus = awl_rme_consuls_274_auc }
+		x = 7
+		y = 1
+		cost = 4
+		completion_reward = { army_experience = 12 add_war_support = 0.04 }
+	}
+	focus = {
+		id = awl_rme_hold_the_army_back
+		icon = GFX_awl_rme_hold_the_army_back
+		prerequisite = { focus = awl_rme_fabian_command }
+		x = 6
+		y = 2
+		cost = 4
+		completion_reward = { army_experience = 12 add_stability = 0.03 }
+	}
+	focus = {
+		id = awl_rme_answer_veientine_cavalry
+		icon = GFX_awl_rme_answer_veientine_cavalry
+		prerequisite = { focus = awl_rme_hold_the_army_back }
+		x = 6
+		y = 3
+		cost = 4
+		completion_reward = { add_war_support = 0.06 army_experience = 15 }
+	}
+	focus = {
+		id = awl_rme_battle_of_veii
+		icon = GFX_awl_rme_battle_of_veii
+		prerequisite = { focus = awl_rme_answer_veientine_cavalry }
+		x = 6
+		y = 4
+		cost = 5
+		completion_reward = { create_wargoal = { type = annex_everything target = ETR } add_war_support = 0.08 }
+	}
+	focus = {
+		id = awl_rme_honor_quintus_fabius
+		icon = GFX_awl_rme_honor_quintus_fabius
+		prerequisite = { focus = awl_rme_battle_of_veii }
+		x = 5
+		y = 5
+		cost = 4
+		completion_reward = { add_stability = 0.06 add_political_power = 40 }
+	}
+	focus = {
+		id = awl_rme_guard_the_cremera
+		icon = GFX_awl_rme_guard_the_cremera
+		prerequisite = { focus = awl_rme_battle_of_veii }
+		x = 7
+		y = 5
+		cost = 4
+		completion_reward = { army_experience = 15 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 200 producer = ROOT } }
+	}
+	focus = {
+		id = awl_rme_fabian_frontier
+		icon = GFX_awl_rme_fabian_frontier
+		prerequisite = { focus = awl_rme_honor_quintus_fabius }
+		prerequisite = { focus = awl_rme_guard_the_cremera }
+		x = 6
+		y = 6
+		cost = 4
+		completion_reward = { add_ideas = awl_rme_fabian_frontier_idea }
+	}
+	focus = {
+		id = awl_rme_tiber_grain
+		icon = GFX_awl_rme_tiber_grain
+		prerequisite = { focus = awl_rme_consuls_274_auc }
+		x = 10
+		y = 1
+		cost = 4
+		completion_reward = { add_stability = 0.04 add_political_power = 35 }
+	}
+	focus = {
+		id = awl_rme_campus_martius
+		icon = GFX_awl_rme_campus_martius
+		prerequisite = { focus = awl_rme_tiber_grain }
+		x = 9
+		y = 2
+		cost = 4
+		completion_reward = { army_experience = 10 add_manpower = 5000 }
+	}
+	focus = {
+		id = awl_rme_workshops_of_rome
+		icon = GFX_awl_rme_workshops_of_rome
+		prerequisite = { focus = awl_rme_tiber_grain }
+		x = 11
+		y = 2
+		cost = 4
+		completion_reward = { add_offsite_building = { type = arms_factory level = 1 } add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 150 producer = ROOT } }
+	}
+	focus = {
+		id = awl_rme_fortify_janiculum
+		icon = GFX_awl_rme_fortify_janiculum
+		prerequisite = { focus = awl_rme_campus_martius }
+		x = 9
+		y = 3
+		cost = 4
+		completion_reward = { add_war_support = 0.04 army_experience = 10 }
+	}
+	focus = {
+		id = awl_rme_road_to_veii
+		icon = GFX_awl_rme_road_to_veii
+		prerequisite = { focus = awl_rme_workshops_of_rome }
+		x = 11
+		y = 3
+		cost = 4
+		completion_reward = { add_political_power = 35 army_experience = 10 }
+	}
+	focus = {
+		id = awl_rme_citizen_army
+		icon = GFX_awl_rme_citizen_army
+		prerequisite = { focus = awl_rme_campus_martius }
+		x = 8
+		y = 4
+		cost = 4
+		completion_reward = { add_ideas = awl_rme_citizen_levy army_experience = 12 }
+	}
+	focus = {
+		id = awl_rme_centurial_muster
+		icon = GFX_awl_rme_centurial_muster
+		prerequisite = { focus = awl_rme_citizen_army }
+		x = 8
+		y = 5
+		cost = 4
+		completion_reward = { add_manpower = 8000 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 250 producer = ROOT } }
+	}
+	focus = {
+		id = awl_rme_field_engineers
+		icon = GFX_awl_rme_field_engineers
+		prerequisite = { focus = awl_rme_road_to_veii }
+		x = 10
+		y = 4
+		cost = 4
+		completion_reward = { add_ideas = awl_rme_field_engineering add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 60 producer = ROOT } }
+	}
+	focus = {
+		id = awl_rme_secure_etruscan_frontier
+		icon = GFX_awl_rme_secure_etruscan_frontier
+		prerequisite = { focus = awl_rme_fabian_frontier }
+		prerequisite = { focus = awl_rme_centurial_muster }
+		prerequisite = { focus = awl_rme_field_engineers }
+		x = 8
+		y = 7
+		cost = 5
+		completion_reward = { add_war_support = 0.08 add_stability = 0.05 army_experience = 20 }
 	}
 }
