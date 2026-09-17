@@ -105,6 +105,18 @@ def direct_block_keys(text: str) -> list[str]:
     return keys
 
 
+def dds_dimensions(path: Path) -> tuple[int, int, int] | None:
+    """Return width, height and pixel depth from a classic DDS header."""
+    raw = path.read_bytes()
+    if raw[:4] != b"DDS " or len(raw) < 128:
+        return None
+    return (
+        struct.unpack_from("<I", raw, 16)[0],
+        struct.unpack_from("<I", raw, 12)[0],
+        struct.unpack_from("<I", raw, 88)[0],
+    )
+
+
 def main() -> int:
     issues: list[str] = []
 
@@ -458,19 +470,72 @@ def main() -> int:
         if sprite not in custom_gfx_text:
             issues.append(f"missing custom focus sprite: {sprite}")
 
+    icon_gfx = MOD / "interface" / "awl_icon_pack.gfx"
+    icon_gfx_text = icon_gfx.read_text(encoding="utf-8-sig") if icon_gfx.is_file() else ""
+    for focus_id in focus_ids:
+        icon_path = MOD / "gfx" / "interface" / "goals" / f"{focus_id}.dds"
+        if not icon_path.is_file():
+            issues.append(f"missing dedicated focus icon: {focus_id}")
+        elif dds_dimensions(icon_path) != (100, 88, 32):
+            issues.append(f"invalid focus icon format: {focus_id}")
+        if f'GFX_{focus_id}"' not in icon_gfx_text:
+            issues.append(f"missing focus sprite registration: {focus_id}")
+        if f'GFX_{focus_id}_shine"' not in icon_gfx_text:
+            issues.append(f"missing focus shine registration: {focus_id}")
+
+    expected_icon_sets = {
+        "technologies": (compatibility["expected_technology_icon_count"], (64, 64, 32)),
+        "ideas": (compatibility["expected_idea_icon_count"], (60, 68, 32)),
+        "decisions": (compatibility["expected_decision_icon_count"], (33, 32, 32)),
+    }
+    for directory, (expected_count, wanted) in expected_icon_sets.items():
+        paths = sorted((MOD / "gfx" / "interface" / directory).glob("*.dds"))
+        if len(paths) != expected_count:
+            issues.append(f"expected {expected_count} {directory} icons, found {len(paths)}")
+        for path in paths:
+            if dds_dimensions(path) != wanted:
+                issues.append(f"invalid {directory} icon format: {path.name}")
+
+    expected_template_ids = set(range(44)) | set(range(65, 122))
+    for directory, wanted in (
+        ("division_templates_large", (76, 42, 32)),
+        ("division_templates_small", (30, 12, 32)),
+    ):
+        paths = sorted((MOD / "gfx" / "interface" / "counters" / directory).glob("custom_template_*.dds"))
+        actual_ids = {int(path.stem.rsplit("_", 1)[1]) for path in paths}
+        if actual_ids != expected_template_ids:
+            issues.append(f"incomplete ancient division symbol set: {directory}")
+        for path in paths:
+            if dds_dimensions(path) != wanted:
+                issues.append(f"invalid division symbol format: {path.name}")
+
+    unit_motifs = {"infantry", "cavalry", "motorized", "mechanized", "art", "anti_air", "at", "marine", "engineer"}
+    for motif in unit_motifs:
+        large = MOD / "gfx" / "interface" / "counters" / "divisions_large" / f"unit_{motif}_icon.dds"
+        small = MOD / "gfx" / "interface" / "counters" / "divisions_small" / f"onmap_unit_{motif}_icon.dds"
+        for path, wanted in ((large, (152, 42, 32)), (small, (60, 12, 32))):
+            if not path.is_file() or dds_dimensions(path) != wanted:
+                issues.append(f"missing or invalid ancient unit icon: {path.relative_to(MOD)}")
+
+    for gfx_path in (custom_gfx, icon_gfx):
+        if not gfx_path.is_file():
+            continue
+        gfx_text = gfx_path.read_text(encoding="utf-8-sig")
+        for texture in re.findall(r'(?:texturefile|animationmaskfile)\s*=\s*"([^"]+)"', gfx_text, re.IGNORECASE):
+            if texture.startswith("gfx/interface/goals/shine_overlay"):
+                continue
+            if not (MOD / texture).is_file():
+                issues.append(f"missing registered texture in {gfx_path.name}: {texture}")
+
     for filename, expected in compatibility["expected_portraits"].items():
         path = MOD / "gfx" / "leaders" / "AWL" / filename
         if not path.is_file():
             issues.append(f"missing portrait: {filename}")
             continue
-        raw = path.read_bytes()
-        if raw[:4] != b"DDS " or len(raw) < 128:
+        actual = dds_dimensions(path)
+        if actual is None:
             issues.append(f"invalid DDS portrait: {filename}")
             continue
-        height = struct.unpack_from("<I", raw, 12)[0]
-        width = struct.unpack_from("<I", raw, 16)[0]
-        bits = struct.unpack_from("<I", raw, 88)[0]
-        actual = (width, height, bits)
         wanted = (expected["width"], expected["height"], expected["bits_per_pixel"])
         if actual != wanted:
             issues.append(f"portrait format mismatch for {filename}: {actual} != {wanted}")

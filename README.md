@@ -13,8 +13,8 @@ The repository is cloud-ready and contains the canonical mod source, determinist
 5. Run `powershell -ExecutionPolicy Bypass -File tools/install_local.ps1`.
 6. Start a new HOI4 game for the live test.
 
-Packaging and validation require no third-party Python packages. Regenerating the map or importing source art uses the bundled Codex image/Python runtime.
+Packaging and validation require no third-party Python packages. Regenerating the map or the deterministic ancient icon pack uses the bundled Codex image/Python runtime.
 
 ## وضعیت فارسی
 
-نسخه 0.4.4 شامل نقشه سبک اروپا، شمال آفریقا و خاورمیانه، آغاز تاریخی ۴۸۰ پیش از میلاد، ۱۹ حکومت باستانی و تصاویر اختصاصی است. این نسخه کرش ورود به کمپین را رفع می‌کند، آموزش ناسازگار نقشهٔ اصلی را با یک ورودی امن جایگزین می‌کند و رابط پژوهش را با نسخه 1.19 هماهنگ نگه می‌دارد. منبع اصلی ماد در پوشه `mod` قرار دارد؛ ساخت و بررسی خودکار می‌تواند در محیط ابری انجام شود و نصب و تست نهایی بازی محلی است.
+نسخه 0.5.0 شامل نقشه سبک اروپا، شمال آفریقا و خاورمیانه، آغاز تاریخی ۴۸۰ پیش از میلاد، ۱۹ حکومت باستانی و بستهٔ کامل آیکن‌های اختصاصی است. برای هر ۲۸ فوکوس، فناوری‌های قابل دسترس، ایده‌ها و تصمیم‌ها تصویر مستقل ساخته شده و هر ۱۰۱ نماد قابل انتخاب لشکر نیز با نشانه‌های باستانی جایگزین شده است. این تصاویر DDS دوبعدی و کم‌حجم‌اند و هیچ بار پردازشی تازه‌ای هنگام اجرای بازی ایجاد نمی‌کنند. منبع اصلی ماد در پوشه `mod` قرار دارد؛ ساخت و بررسی خودکار می‌تواند در محیط ابری انجام شود و نصب و تست نهایی بازی محلی است.

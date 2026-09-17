@@ -1,6 +1,6 @@
 awl_ancient_warfare_category = {
 	awl_muster_spear_levies = {
-		icon = generic_manpower
+		icon = GFX_decision_awl_muster_levies
 		cost = 25
 		days_remove = 14
 		fire_only_once = no
@@ -28,7 +28,7 @@ awl_ancient_warfare_category = {
 	}
 
 	awl_build_siege_engines = {
-		icon = generic_artillery
+		icon = GFX_decision_awl_siege_preparations
 		cost = 35
 		days_remove = 21
 		fire_only_once = no
@@ -56,7 +56,7 @@ awl_ancient_warfare_category = {
 	}
 
 	awl_train_royal_guard = {
-		icon = generic_army_war_college
+		icon = GFX_decision_awl_drill_host
 		cost = 50
 		days_remove = 30
 		fire_only_once = no

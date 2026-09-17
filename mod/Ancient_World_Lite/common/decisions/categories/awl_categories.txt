@@ -1,9 +1,8 @@
 awl_ancient_warfare_category = {
-	icon = generic_war_preparation
+	icon = GFX_decision_category_awl_war_council
 	priority = 100
 
 	visible = {
 		has_global_flag = awl_initialized
 	}
 }
-
