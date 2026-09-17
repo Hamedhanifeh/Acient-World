@@ -299,6 +299,44 @@ def main() -> int:
     for key in sorted(required_ui_overrides - localisation_keys.keys()):
         issues.append(f"missing ancient UI terminology override: {key}")
 
+    model_dir = MOD / "gfx" / "models" / "units" / "ancient"
+    required_model_files = {
+        "awl_spear.mesh",
+        "awl_round_shield.mesh",
+        "awl_spear_diffuse.dds",
+        "awl_round_shield_diffuse.dds",
+        "awl_achaemenid_infantry_diffuse.dds",
+        "awl_hellenic_infantry_diffuse.dds",
+        "awl_western_infantry_diffuse.dds",
+        "awl_tribal_infantry_diffuse.dds",
+    }
+    for filename in sorted(required_model_files):
+        path = model_dir / filename
+        if not path.is_file():
+            issues.append(f"missing ancient unit model asset: {filename}")
+        elif path.suffix == ".mesh" and path.read_bytes()[:4] != b"@@b@":
+            issues.append(f"invalid Clausewitz mesh header: {filename}")
+        elif path.suffix == ".dds" and path.read_bytes()[:4] != b"DDS ":
+            issues.append(f"invalid unit texture header: {filename}")
+
+    model_gfx = MOD / "gfx" / "entities" / "awl_ancient_units.gfx"
+    model_asset = MOD / "gfx" / "entities" / "awl_ancient_units.asset"
+    if not model_gfx.is_file() or not model_asset.is_file():
+        issues.append("missing ancient unit entity definitions")
+    else:
+        gfx_text = model_gfx.read_text(encoding="utf-8-sig")
+        asset_text = model_asset.read_text(encoding="utf-8-sig")
+        for culture in ("achaemenid", "hellenic", "western", "tribal"):
+            if f'awl_{culture}_infantry_mesh' not in gfx_text:
+                issues.append(f"missing cultural unit mesh definition: {culture}")
+        for tag in ("AEM", "ARB", "ATH", "CEL", "ETR", "IBE", "ION", "KMT", "KPR",
+                    "LAC", "LBY", "MCD", "PHO", "PUN", "RME", "SCY", "SRA", "TBE", "THR"):
+            for entity_name in (f"{tag}_infantry_entity", f"{tag}_cavalry_entity"):
+                if f'name = "{entity_name}"' not in asset_text:
+                    issues.append(f"missing country ancient model assignment: {entity_name}")
+        if "weapon_rifle" in asset_text or "weapon_mg" in asset_text:
+            issues.append("ancient unit entity file still attaches a modern firearm")
+
     for path in equipment_files:
         text = path.read_text(encoding="utf-8-sig")
         for value in re.findall(r"(?m)^\s*year\s*=\s*(\d+)\s*$", text):

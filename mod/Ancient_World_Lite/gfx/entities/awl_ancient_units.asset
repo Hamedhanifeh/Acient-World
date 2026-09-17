@@ -1,0 +1,354 @@
+entity = { name = "awl_spear_entity" pdxmesh = "awl_spear_mesh" }
+entity = { name = "awl_round_shield_entity" pdxmesh = "awl_round_shield_mesh" }
+
+entity = {
+	name = "awl_achaemenid_infantry_entity"
+	pdxmesh = "awl_achaemenid_infantry_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
+	state = { name = "attack" animation = "charge" animation_blend_time = 0.2 looping = no next_state = "attack" }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.3 }
+	state = { name = "support_attack" animation = "support_attack" animation_blend_time = 0.3 }
+	state = { name = "move" animation = "move" animation_blend_time = 0.3 }
+	state = { name = "retreat" animation = "retreat" animation_blend_time = 0.3 }
+	state = { name = "death" animation = "death" animation_blend_time = 0.3 }
+	state = { name = "training" animation = "idle" animation_blend_time = 0.3 }
+	attach = { name = "spear" Right_Hand_node = "awl_spear_entity" }
+	attach = { name = "shield" Left_Hand_node = "awl_round_shield_entity" }
+	scale = 0.8
+}
+
+entity = {
+	name = "awl_achaemenid_rider_entity"
+	pdxmesh = "awl_achaemenid_infantry_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "cavalry_idle" animation_blend_time = 0.0 }
+	state = { name = "move" animation = "cavalry_move" animation_blend_time = 0.0 }
+	state = { name = "retreat" animation = "cavalry_move" animation_blend_time = 0.0 }
+	state = { name = "attack" animation = "cavalry_idle" animation_blend_time = 0.2 }
+	state = { name = "support_attack" animation = "cavalry_idle" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "cavalry_idle" animation_blend_time = 0.2 }
+	state = { name = "training" animation = "cavalry_idle" animation_blend_time = 0.0 }
+	attach = { name = "spear" Right_Hand_node = "awl_spear_entity" }
+	scale = 0.8
+}
+
+entity = {
+	name = "awl_achaemenid_mounted_entity"
+	pdxmesh = "infantry_cavalry_horse_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "cavalry_idle" animation_blend_time = 0.0 }
+	state = { name = "move" animation = "cavalry_move" animation_blend_time = 0.0 }
+	state = { name = "retreat" animation = "cavalry_move" animation_blend_time = 0.0 }
+	state = { name = "attack" animation = "cavalry_attack" animation_blend_time = 0.0 }
+	state = { name = "support_attack" animation = "cavalry_attack" animation_blend_time = 0.0 }
+	state = { name = "defend" animation = "cavalry_attack" animation_blend_time = 0.0 }
+	state = { name = "training" animation = "cavalry_idle" animation_blend_time = 0.0 }
+	attach = { name = "infantry_unit" Saddle_Node = "awl_achaemenid_rider_entity" }
+	scale = 0.65
+}
+
+entity = {
+	name = "awl_achaemenid_cavalry_entity"
+	pdxmesh = "infantry_cavalry_horse_frame_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.0 }
+	state = { name = "move" animation = "move" animation_blend_time = 0.0 }
+	state = { name = "attack" animation = "attack" animation_blend_time = 0.0 }
+	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.0 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.0 }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.0 }
+	state = { name = "training" animation = "idle" animation_blend_time = 0.0 }
+	attach = { name = "cavalry" cavalry = "awl_achaemenid_mounted_entity" }
+	scale = 1.0
+}
+
+entity = {
+	name = "awl_hellenic_infantry_entity"
+	pdxmesh = "awl_hellenic_infantry_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
+	state = { name = "attack" animation = "charge" animation_blend_time = 0.2 looping = no next_state = "attack" }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.3 }
+	state = { name = "support_attack" animation = "support_attack" animation_blend_time = 0.3 }
+	state = { name = "move" animation = "move" animation_blend_time = 0.3 }
+	state = { name = "retreat" animation = "retreat" animation_blend_time = 0.3 }
+	state = { name = "death" animation = "death" animation_blend_time = 0.3 }
+	state = { name = "training" animation = "idle" animation_blend_time = 0.3 }
+	attach = { name = "spear" Right_Hand_node = "awl_spear_entity" }
+	attach = { name = "shield" Left_Hand_node = "awl_round_shield_entity" }
+	scale = 0.8
+}
+
+entity = {
+	name = "awl_hellenic_rider_entity"
+	pdxmesh = "awl_hellenic_infantry_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "cavalry_idle" animation_blend_time = 0.0 }
+	state = { name = "move" animation = "cavalry_move" animation_blend_time = 0.0 }
+	state = { name = "retreat" animation = "cavalry_move" animation_blend_time = 0.0 }
+	state = { name = "attack" animation = "cavalry_idle" animation_blend_time = 0.2 }
+	state = { name = "support_attack" animation = "cavalry_idle" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "cavalry_idle" animation_blend_time = 0.2 }
+	state = { name = "training" animation = "cavalry_idle" animation_blend_time = 0.0 }
+	attach = { name = "spear" Right_Hand_node = "awl_spear_entity" }
+	scale = 0.8
+}
+
+entity = {
+	name = "awl_hellenic_mounted_entity"
+	pdxmesh = "infantry_cavalry_horse_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "cavalry_idle" animation_blend_time = 0.0 }
+	state = { name = "move" animation = "cavalry_move" animation_blend_time = 0.0 }
+	state = { name = "retreat" animation = "cavalry_move" animation_blend_time = 0.0 }
+	state = { name = "attack" animation = "cavalry_attack" animation_blend_time = 0.0 }
+	state = { name = "support_attack" animation = "cavalry_attack" animation_blend_time = 0.0 }
+	state = { name = "defend" animation = "cavalry_attack" animation_blend_time = 0.0 }
+	state = { name = "training" animation = "cavalry_idle" animation_blend_time = 0.0 }
+	attach = { name = "infantry_unit" Saddle_Node = "awl_hellenic_rider_entity" }
+	scale = 0.65
+}
+
+entity = {
+	name = "awl_hellenic_cavalry_entity"
+	pdxmesh = "infantry_cavalry_horse_frame_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.0 }
+	state = { name = "move" animation = "move" animation_blend_time = 0.0 }
+	state = { name = "attack" animation = "attack" animation_blend_time = 0.0 }
+	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.0 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.0 }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.0 }
+	state = { name = "training" animation = "idle" animation_blend_time = 0.0 }
+	attach = { name = "cavalry" cavalry = "awl_hellenic_mounted_entity" }
+	scale = 1.0
+}
+
+entity = {
+	name = "awl_western_infantry_entity"
+	pdxmesh = "awl_western_infantry_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
+	state = { name = "attack" animation = "charge" animation_blend_time = 0.2 looping = no next_state = "attack" }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.3 }
+	state = { name = "support_attack" animation = "support_attack" animation_blend_time = 0.3 }
+	state = { name = "move" animation = "move" animation_blend_time = 0.3 }
+	state = { name = "retreat" animation = "retreat" animation_blend_time = 0.3 }
+	state = { name = "death" animation = "death" animation_blend_time = 0.3 }
+	state = { name = "training" animation = "idle" animation_blend_time = 0.3 }
+	attach = { name = "spear" Right_Hand_node = "awl_spear_entity" }
+	attach = { name = "shield" Left_Hand_node = "awl_round_shield_entity" }
+	scale = 0.8
+}
+
+entity = {
+	name = "awl_western_rider_entity"
+	pdxmesh = "awl_western_infantry_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "cavalry_idle" animation_blend_time = 0.0 }
+	state = { name = "move" animation = "cavalry_move" animation_blend_time = 0.0 }
+	state = { name = "retreat" animation = "cavalry_move" animation_blend_time = 0.0 }
+	state = { name = "attack" animation = "cavalry_idle" animation_blend_time = 0.2 }
+	state = { name = "support_attack" animation = "cavalry_idle" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "cavalry_idle" animation_blend_time = 0.2 }
+	state = { name = "training" animation = "cavalry_idle" animation_blend_time = 0.0 }
+	attach = { name = "spear" Right_Hand_node = "awl_spear_entity" }
+	scale = 0.8
+}
+
+entity = {
+	name = "awl_western_mounted_entity"
+	pdxmesh = "infantry_cavalry_horse_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "cavalry_idle" animation_blend_time = 0.0 }
+	state = { name = "move" animation = "cavalry_move" animation_blend_time = 0.0 }
+	state = { name = "retreat" animation = "cavalry_move" animation_blend_time = 0.0 }
+	state = { name = "attack" animation = "cavalry_attack" animation_blend_time = 0.0 }
+	state = { name = "support_attack" animation = "cavalry_attack" animation_blend_time = 0.0 }
+	state = { name = "defend" animation = "cavalry_attack" animation_blend_time = 0.0 }
+	state = { name = "training" animation = "cavalry_idle" animation_blend_time = 0.0 }
+	attach = { name = "infantry_unit" Saddle_Node = "awl_western_rider_entity" }
+	scale = 0.65
+}
+
+entity = {
+	name = "awl_western_cavalry_entity"
+	pdxmesh = "infantry_cavalry_horse_frame_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.0 }
+	state = { name = "move" animation = "move" animation_blend_time = 0.0 }
+	state = { name = "attack" animation = "attack" animation_blend_time = 0.0 }
+	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.0 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.0 }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.0 }
+	state = { name = "training" animation = "idle" animation_blend_time = 0.0 }
+	attach = { name = "cavalry" cavalry = "awl_western_mounted_entity" }
+	scale = 1.0
+}
+
+entity = {
+	name = "awl_tribal_infantry_entity"
+	pdxmesh = "awl_tribal_infantry_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.3 }
+	state = { name = "attack" animation = "charge" animation_blend_time = 0.2 looping = no next_state = "attack" }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.3 }
+	state = { name = "support_attack" animation = "support_attack" animation_blend_time = 0.3 }
+	state = { name = "move" animation = "move" animation_blend_time = 0.3 }
+	state = { name = "retreat" animation = "retreat" animation_blend_time = 0.3 }
+	state = { name = "death" animation = "death" animation_blend_time = 0.3 }
+	state = { name = "training" animation = "idle" animation_blend_time = 0.3 }
+	attach = { name = "spear" Right_Hand_node = "awl_spear_entity" }
+	attach = { name = "shield" Left_Hand_node = "awl_round_shield_entity" }
+	scale = 0.8
+}
+
+entity = {
+	name = "awl_tribal_rider_entity"
+	pdxmesh = "awl_tribal_infantry_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "cavalry_idle" animation_blend_time = 0.0 }
+	state = { name = "move" animation = "cavalry_move" animation_blend_time = 0.0 }
+	state = { name = "retreat" animation = "cavalry_move" animation_blend_time = 0.0 }
+	state = { name = "attack" animation = "cavalry_idle" animation_blend_time = 0.2 }
+	state = { name = "support_attack" animation = "cavalry_idle" animation_blend_time = 0.2 }
+	state = { name = "defend" animation = "cavalry_idle" animation_blend_time = 0.2 }
+	state = { name = "training" animation = "cavalry_idle" animation_blend_time = 0.0 }
+	attach = { name = "spear" Right_Hand_node = "awl_spear_entity" }
+	scale = 0.8
+}
+
+entity = {
+	name = "awl_tribal_mounted_entity"
+	pdxmesh = "infantry_cavalry_horse_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "cavalry_idle" animation_blend_time = 0.0 }
+	state = { name = "move" animation = "cavalry_move" animation_blend_time = 0.0 }
+	state = { name = "retreat" animation = "cavalry_move" animation_blend_time = 0.0 }
+	state = { name = "attack" animation = "cavalry_attack" animation_blend_time = 0.0 }
+	state = { name = "support_attack" animation = "cavalry_attack" animation_blend_time = 0.0 }
+	state = { name = "defend" animation = "cavalry_attack" animation_blend_time = 0.0 }
+	state = { name = "training" animation = "cavalry_idle" animation_blend_time = 0.0 }
+	attach = { name = "infantry_unit" Saddle_Node = "awl_tribal_rider_entity" }
+	scale = 0.65
+}
+
+entity = {
+	name = "awl_tribal_cavalry_entity"
+	pdxmesh = "infantry_cavalry_horse_frame_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation = "idle" animation_blend_time = 0.0 }
+	state = { name = "move" animation = "move" animation_blend_time = 0.0 }
+	state = { name = "attack" animation = "attack" animation_blend_time = 0.0 }
+	state = { name = "support_attack" animation = "attack" animation_blend_time = 0.0 }
+	state = { name = "defend" animation = "attack" animation_blend_time = 0.0 }
+	state = { name = "retreat" animation = "move" animation_blend_time = 0.0 }
+	state = { name = "training" animation = "idle" animation_blend_time = 0.0 }
+	attach = { name = "cavalry" cavalry = "awl_tribal_mounted_entity" }
+	scale = 1.0
+}
+
+# Achaemenid cultural assignments
+entity = { clone = "awl_achaemenid_infantry_entity" name = "AEM_infantry_entity" }
+entity = { clone = "awl_achaemenid_infantry_entity" name = "AEM_infantry_2_entity" }
+entity = { clone = "awl_achaemenid_infantry_entity" name = "AEM_infantry_3_entity" }
+entity = { clone = "awl_achaemenid_cavalry_entity" name = "AEM_cavalry_entity" }
+entity = { clone = "awl_achaemenid_cavalry_entity" name = "AEM_cavalry_2_entity" }
+entity = { clone = "awl_achaemenid_infantry_entity" name = "PHO_infantry_entity" }
+entity = { clone = "awl_achaemenid_infantry_entity" name = "PHO_infantry_2_entity" }
+entity = { clone = "awl_achaemenid_infantry_entity" name = "PHO_infantry_3_entity" }
+entity = { clone = "awl_achaemenid_cavalry_entity" name = "PHO_cavalry_entity" }
+entity = { clone = "awl_achaemenid_cavalry_entity" name = "PHO_cavalry_2_entity" }
+entity = { clone = "awl_achaemenid_infantry_entity" name = "KPR_infantry_entity" }
+entity = { clone = "awl_achaemenid_infantry_entity" name = "KPR_infantry_2_entity" }
+entity = { clone = "awl_achaemenid_infantry_entity" name = "KPR_infantry_3_entity" }
+entity = { clone = "awl_achaemenid_cavalry_entity" name = "KPR_cavalry_entity" }
+entity = { clone = "awl_achaemenid_cavalry_entity" name = "KPR_cavalry_2_entity" }
+entity = { clone = "awl_achaemenid_infantry_entity" name = "KMT_infantry_entity" }
+entity = { clone = "awl_achaemenid_infantry_entity" name = "KMT_infantry_2_entity" }
+entity = { clone = "awl_achaemenid_infantry_entity" name = "KMT_infantry_3_entity" }
+entity = { clone = "awl_achaemenid_cavalry_entity" name = "KMT_cavalry_entity" }
+entity = { clone = "awl_achaemenid_cavalry_entity" name = "KMT_cavalry_2_entity" }
+entity = { clone = "awl_achaemenid_infantry_entity" name = "ARB_infantry_entity" }
+entity = { clone = "awl_achaemenid_infantry_entity" name = "ARB_infantry_2_entity" }
+entity = { clone = "awl_achaemenid_infantry_entity" name = "ARB_infantry_3_entity" }
+entity = { clone = "awl_achaemenid_cavalry_entity" name = "ARB_cavalry_entity" }
+entity = { clone = "awl_achaemenid_cavalry_entity" name = "ARB_cavalry_2_entity" }
+
+# Hellenic cultural assignments
+entity = { clone = "awl_hellenic_infantry_entity" name = "ATH_infantry_entity" }
+entity = { clone = "awl_hellenic_infantry_entity" name = "ATH_infantry_2_entity" }
+entity = { clone = "awl_hellenic_infantry_entity" name = "ATH_infantry_3_entity" }
+entity = { clone = "awl_hellenic_cavalry_entity" name = "ATH_cavalry_entity" }
+entity = { clone = "awl_hellenic_cavalry_entity" name = "ATH_cavalry_2_entity" }
+entity = { clone = "awl_hellenic_infantry_entity" name = "LAC_infantry_entity" }
+entity = { clone = "awl_hellenic_infantry_entity" name = "LAC_infantry_2_entity" }
+entity = { clone = "awl_hellenic_infantry_entity" name = "LAC_infantry_3_entity" }
+entity = { clone = "awl_hellenic_cavalry_entity" name = "LAC_cavalry_entity" }
+entity = { clone = "awl_hellenic_cavalry_entity" name = "LAC_cavalry_2_entity" }
+entity = { clone = "awl_hellenic_infantry_entity" name = "ION_infantry_entity" }
+entity = { clone = "awl_hellenic_infantry_entity" name = "ION_infantry_2_entity" }
+entity = { clone = "awl_hellenic_infantry_entity" name = "ION_infantry_3_entity" }
+entity = { clone = "awl_hellenic_cavalry_entity" name = "ION_cavalry_entity" }
+entity = { clone = "awl_hellenic_cavalry_entity" name = "ION_cavalry_2_entity" }
+entity = { clone = "awl_hellenic_infantry_entity" name = "MCD_infantry_entity" }
+entity = { clone = "awl_hellenic_infantry_entity" name = "MCD_infantry_2_entity" }
+entity = { clone = "awl_hellenic_infantry_entity" name = "MCD_infantry_3_entity" }
+entity = { clone = "awl_hellenic_cavalry_entity" name = "MCD_cavalry_entity" }
+entity = { clone = "awl_hellenic_cavalry_entity" name = "MCD_cavalry_2_entity" }
+entity = { clone = "awl_hellenic_infantry_entity" name = "TBE_infantry_entity" }
+entity = { clone = "awl_hellenic_infantry_entity" name = "TBE_infantry_2_entity" }
+entity = { clone = "awl_hellenic_infantry_entity" name = "TBE_infantry_3_entity" }
+entity = { clone = "awl_hellenic_cavalry_entity" name = "TBE_cavalry_entity" }
+entity = { clone = "awl_hellenic_cavalry_entity" name = "TBE_cavalry_2_entity" }
+entity = { clone = "awl_hellenic_infantry_entity" name = "THR_infantry_entity" }
+entity = { clone = "awl_hellenic_infantry_entity" name = "THR_infantry_2_entity" }
+entity = { clone = "awl_hellenic_infantry_entity" name = "THR_infantry_3_entity" }
+entity = { clone = "awl_hellenic_cavalry_entity" name = "THR_cavalry_entity" }
+entity = { clone = "awl_hellenic_cavalry_entity" name = "THR_cavalry_2_entity" }
+entity = { clone = "awl_hellenic_infantry_entity" name = "SRA_infantry_entity" }
+entity = { clone = "awl_hellenic_infantry_entity" name = "SRA_infantry_2_entity" }
+entity = { clone = "awl_hellenic_infantry_entity" name = "SRA_infantry_3_entity" }
+entity = { clone = "awl_hellenic_cavalry_entity" name = "SRA_cavalry_entity" }
+entity = { clone = "awl_hellenic_cavalry_entity" name = "SRA_cavalry_2_entity" }
+
+# Western cultural assignments
+entity = { clone = "awl_western_infantry_entity" name = "RME_infantry_entity" }
+entity = { clone = "awl_western_infantry_entity" name = "RME_infantry_2_entity" }
+entity = { clone = "awl_western_infantry_entity" name = "RME_infantry_3_entity" }
+entity = { clone = "awl_western_cavalry_entity" name = "RME_cavalry_entity" }
+entity = { clone = "awl_western_cavalry_entity" name = "RME_cavalry_2_entity" }
+entity = { clone = "awl_western_infantry_entity" name = "ETR_infantry_entity" }
+entity = { clone = "awl_western_infantry_entity" name = "ETR_infantry_2_entity" }
+entity = { clone = "awl_western_infantry_entity" name = "ETR_infantry_3_entity" }
+entity = { clone = "awl_western_cavalry_entity" name = "ETR_cavalry_entity" }
+entity = { clone = "awl_western_cavalry_entity" name = "ETR_cavalry_2_entity" }
+entity = { clone = "awl_western_infantry_entity" name = "PUN_infantry_entity" }
+entity = { clone = "awl_western_infantry_entity" name = "PUN_infantry_2_entity" }
+entity = { clone = "awl_western_infantry_entity" name = "PUN_infantry_3_entity" }
+entity = { clone = "awl_western_cavalry_entity" name = "PUN_cavalry_entity" }
+entity = { clone = "awl_western_cavalry_entity" name = "PUN_cavalry_2_entity" }
+entity = { clone = "awl_western_infantry_entity" name = "IBE_infantry_entity" }
+entity = { clone = "awl_western_infantry_entity" name = "IBE_infantry_2_entity" }
+entity = { clone = "awl_western_infantry_entity" name = "IBE_infantry_3_entity" }
+entity = { clone = "awl_western_cavalry_entity" name = "IBE_cavalry_entity" }
+entity = { clone = "awl_western_cavalry_entity" name = "IBE_cavalry_2_entity" }
+
+# Tribal cultural assignments
+entity = { clone = "awl_tribal_infantry_entity" name = "CEL_infantry_entity" }
+entity = { clone = "awl_tribal_infantry_entity" name = "CEL_infantry_2_entity" }
+entity = { clone = "awl_tribal_infantry_entity" name = "CEL_infantry_3_entity" }
+entity = { clone = "awl_tribal_cavalry_entity" name = "CEL_cavalry_entity" }
+entity = { clone = "awl_tribal_cavalry_entity" name = "CEL_cavalry_2_entity" }
+entity = { clone = "awl_tribal_infantry_entity" name = "SCY_infantry_entity" }
+entity = { clone = "awl_tribal_infantry_entity" name = "SCY_infantry_2_entity" }
+entity = { clone = "awl_tribal_infantry_entity" name = "SCY_infantry_3_entity" }
+entity = { clone = "awl_tribal_cavalry_entity" name = "SCY_cavalry_entity" }
+entity = { clone = "awl_tribal_cavalry_entity" name = "SCY_cavalry_2_entity" }
+entity = { clone = "awl_tribal_infantry_entity" name = "LBY_infantry_entity" }
+entity = { clone = "awl_tribal_infantry_entity" name = "LBY_infantry_2_entity" }
+entity = { clone = "awl_tribal_infantry_entity" name = "LBY_infantry_3_entity" }
+entity = { clone = "awl_tribal_cavalry_entity" name = "LBY_cavalry_entity" }
+entity = { clone = "awl_tribal_cavalry_entity" name = "LBY_cavalry_2_entity" }
+

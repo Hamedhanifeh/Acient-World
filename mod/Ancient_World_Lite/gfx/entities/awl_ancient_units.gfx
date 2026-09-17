@@ -1,0 +1,104 @@
+objectTypes = {
+	# Four cultures share the stable vanilla infantry skeleton and animation set.
+	# Only the lightweight diffuse map changes, keeping draw cost close to vanilla.
+	pdxmesh = {
+		name = "awl_achaemenid_infantry_mesh"
+		file = "gfx/models/units/western_european_infantry.mesh"
+		animation = { id = "idle" type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack" type = "GER_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack" type = "GER_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge" type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "move" type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move" type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat" type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death" type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "cavalry_idle" type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move" type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		meshsettings = {
+			name = "western_infantry_char:polySurfaceShape106"
+			index = 0
+			texture_diffuse = "awl_achaemenid_infantry_diffuse.dds"
+			texture_normal = "western_europe_infantry_normal.dds"
+			texture_specular = "western_europe_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "awl_hellenic_infantry_mesh"
+		file = "gfx/models/units/western_european_infantry.mesh"
+		animation = { id = "idle" type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack" type = "GER_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack" type = "GER_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge" type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "move" type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move" type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat" type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death" type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "cavalry_idle" type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move" type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		meshsettings = {
+			name = "western_infantry_char:polySurfaceShape106"
+			index = 0
+			texture_diffuse = "awl_hellenic_infantry_diffuse.dds"
+			texture_normal = "western_europe_infantry_normal.dds"
+			texture_specular = "western_europe_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "awl_western_infantry_mesh"
+		file = "gfx/models/units/western_european_infantry.mesh"
+		animation = { id = "idle" type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack" type = "GER_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack" type = "GER_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge" type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "move" type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move" type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat" type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death" type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "cavalry_idle" type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move" type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		meshsettings = {
+			name = "western_infantry_char:polySurfaceShape106"
+			index = 0
+			texture_diffuse = "awl_western_infantry_diffuse.dds"
+			texture_normal = "western_europe_infantry_normal.dds"
+			texture_specular = "western_europe_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "awl_tribal_infantry_mesh"
+		file = "gfx/models/units/western_european_infantry.mesh"
+		animation = { id = "idle" type = "GER_infantry_rifle_idle_animation" }
+		animation = { id = "attack" type = "GER_infantry_rifle_attack_animation" }
+		animation = { id = "support_attack" type = "GER_infantry_rifle_support_attack_animation" }
+		animation = { id = "charge" type = "GER_infantry_rifle_charge_animation" }
+		animation = { id = "move" type = "GER_infantry_rifle_moving_animation" }
+		animation = { id = "march_move" type = "GER_infantry_rifle_march_animation" }
+		animation = { id = "retreat" type = "GER_infantry_rifle_retreat_animation" }
+		animation = { id = "death" type = "GER_infantry_rifle_death_animation" }
+		animation = { id = "cavalry_idle" type = "GER_infantry_cavalry_rider_rifle_idle_animation" }
+		animation = { id = "cavalry_move" type = "GER_infantry_cavalry_rider_rifle_moving_animation" }
+		meshsettings = {
+			name = "western_infantry_char:polySurfaceShape106"
+			index = 0
+			texture_diffuse = "awl_tribal_infantry_diffuse.dds"
+			texture_normal = "western_europe_infantry_normal.dds"
+			texture_specular = "western_europe_infantry_spec.dds"
+			shader = "PdxMeshAdvanced"
+		}
+	}
+
+	pdxmesh = {
+		name = "awl_spear_mesh"
+		file = "gfx/models/units/ancient/awl_spear.mesh"
+	}
+	pdxmesh = {
+		name = "awl_round_shield_mesh"
+		file = "gfx/models/units/ancient/awl_round_shield.mesh"
+	}
+}

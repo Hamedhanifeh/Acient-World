@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0
+
+- Added original low-poly spear and round-shield meshes for ancient infantry
+- Added lightweight Achaemenid, Hellenic, western Mediterranean and tribal unit palettes
+- Replaced rifle attachments with spear-and-shield equipment on infantry models
+- Added matching spear-bearing cavalry riders for all nineteen playable countries
+- Reused the stable HOI4 infantry skeleton and animations to keep memory and draw cost low
+
 ## 0.6.0
 
 - Rewrote the reachable recruitment, formation-designer, production, logistics and supply terminology for 480 BCE
