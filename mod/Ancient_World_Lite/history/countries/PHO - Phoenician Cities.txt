@@ -11,10 +11,21 @@ set_technology = {
 	motorised_infantry = 1
 }
 create_country_leader = {
-	name = "Council of Sidon"
+	name = "Tetramnestus of Sidon"
 	desc = "AWL_PHO_LEADER_DESC"
+	picture = GFX_portrait_awl_tetramnestus
 	expire = "300.1.1"
 	ideology = despotism
 	traits = { }
+}
+create_navy_leader = {
+	name = "Tetramnestus of Sidon"
+	gfx = GFX_portrait_awl_tetramnestus
+	traits = { }
+	skill = 4
+	attack_skill = 4
+	defense_skill = 3
+	maneuvering_skill = 4
+	coordination_skill = 4
 }
 set_oob = "PHO_274"

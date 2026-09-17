@@ -13,9 +13,29 @@ set_technology = {
 create_country_leader = {
 	name = "Themistocles"
 	desc = "AWL_THEMISTOCLES_DESC"
-			picture = GFX_portrait_awl_themistocles
+	picture = GFX_portrait_awl_themistocles
 	expire = "300.1.1"
 	ideology = despotism
 	traits = { }
+}
+create_corps_commander = {
+	name = "Aristides"
+	gfx = GFX_portrait_awl_aristides
+	traits = { }
+	skill = 3
+	attack_skill = 3
+	defense_skill = 4
+	planning_skill = 3
+	logistics_skill = 2
+}
+create_navy_leader = {
+	name = "Xanthippus"
+	gfx = GFX_portrait_awl_xanthippus
+	traits = { }
+	skill = 3
+	attack_skill = 3
+	defense_skill = 3
+	maneuvering_skill = 4
+	coordination_skill = 3
 }
 set_oob = "ATH_274"

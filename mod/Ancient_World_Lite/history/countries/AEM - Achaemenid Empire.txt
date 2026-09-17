@@ -13,10 +13,40 @@ set_technology = {
 create_country_leader = {
 	name = "Xerxes I"
 	desc = "AWL_XERXES_DESC"
-			picture = GFX_portrait_awl_xerxes
+	picture = GFX_portrait_awl_xerxes
 	expire = "300.1.1"
 	ideology = despotism
 	traits = { }
+}
+create_corps_commander = {
+	name = "Mardonius"
+	gfx = GFX_portrait_awl_mardonius
+	traits = { }
+	skill = 4
+	attack_skill = 4
+	defense_skill = 2
+	planning_skill = 4
+	logistics_skill = 3
+}
+create_corps_commander = {
+	name = "Artabazus"
+	gfx = GFX_portrait_awl_artabazus
+	traits = { }
+	skill = 3
+	attack_skill = 2
+	defense_skill = 4
+	planning_skill = 3
+	logistics_skill = 3
+}
+create_navy_leader = {
+	name = "Artemisia I"
+	gfx = GFX_portrait_awl_artemisia
+	traits = { }
+	skill = 4
+	attack_skill = 3
+	defense_skill = 4
+	maneuvering_skill = 4
+	coordination_skill = 3
 }
 set_oob = "AEM_274"
 set_autonomy = { target = ION autonomous_state = autonomy_puppet }

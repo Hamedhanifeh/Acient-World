@@ -11,10 +11,31 @@ set_technology = {
 	motorised_infantry = 1
 }
 create_country_leader = {
-	name = "Roman Senate"
+	name = "Marcus Fabius Vibulanus"
 	desc = "AWL_RME_LEADER_DESC"
+	picture = GFX_portrait_awl_marcus_fabius
 	expire = "300.1.1"
 	ideology = despotism
 	traits = { }
+}
+create_corps_commander = {
+	name = "Gnaeus Manlius Cincinnatus"
+	gfx = GFX_portrait_awl_gnaeus_manlius
+	traits = { }
+	skill = 3
+	attack_skill = 3
+	defense_skill = 3
+	planning_skill = 3
+	logistics_skill = 2
+}
+create_corps_commander = {
+	name = "Kaeso Fabius Vibulanus"
+	gfx = GFX_portrait_awl_kaeso_fabius
+	traits = { }
+	skill = 3
+	attack_skill = 3
+	defense_skill = 4
+	planning_skill = 2
+	logistics_skill = 3
 }
 set_oob = "RME_274"

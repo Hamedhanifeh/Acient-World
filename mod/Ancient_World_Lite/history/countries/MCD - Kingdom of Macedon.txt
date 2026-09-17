@@ -13,8 +13,19 @@ set_technology = {
 create_country_leader = {
 	name = "Alexander I"
 	desc = "AWL_MCD_LEADER_DESC"
+	picture = GFX_portrait_awl_alexander
 	expire = "300.1.1"
 	ideology = despotism
 	traits = { }
+}
+create_corps_commander = {
+	name = "Alexander I"
+	gfx = GFX_portrait_awl_alexander
+	traits = { }
+	skill = 3
+	attack_skill = 2
+	defense_skill = 3
+	planning_skill = 4
+	logistics_skill = 3
 }
 set_oob = "MCD_274"

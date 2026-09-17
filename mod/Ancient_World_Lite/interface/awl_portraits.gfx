@@ -13,4 +13,19 @@ spriteTypes = {
 		name = "GFX_portrait_awl_leonidas"
 		texturefile = "gfx/leaders/AWL/Portrait_Leonidas_I.dds"
 	}
+
+	spriteType = { name = "GFX_portrait_awl_mardonius" texturefile = "gfx/leaders/AWL/Portrait_Mardonius.dds" }
+	spriteType = { name = "GFX_portrait_awl_artabazus" texturefile = "gfx/leaders/AWL/Portrait_Artabazus.dds" }
+	spriteType = { name = "GFX_portrait_awl_artemisia" texturefile = "gfx/leaders/AWL/Portrait_Artemisia_I.dds" }
+	spriteType = { name = "GFX_portrait_awl_aristides" texturefile = "gfx/leaders/AWL/Portrait_Aristides.dds" }
+	spriteType = { name = "GFX_portrait_awl_xanthippus" texturefile = "gfx/leaders/AWL/Portrait_Xanthippus.dds" }
+	spriteType = { name = "GFX_portrait_awl_pausanias" texturefile = "gfx/leaders/AWL/Portrait_Pausanias.dds" }
+	spriteType = { name = "GFX_portrait_awl_leotychidas" texturefile = "gfx/leaders/AWL/Portrait_Leotychidas_II.dds" }
+	spriteType = { name = "GFX_portrait_awl_marcus_fabius" texturefile = "gfx/leaders/AWL/Portrait_Marcus_Fabius_Vibulanus.dds" }
+	spriteType = { name = "GFX_portrait_awl_gnaeus_manlius" texturefile = "gfx/leaders/AWL/Portrait_Gnaeus_Manlius_Cincinnatus.dds" }
+	spriteType = { name = "GFX_portrait_awl_kaeso_fabius" texturefile = "gfx/leaders/AWL/Portrait_Kaeso_Fabius_Vibulanus.dds" }
+	spriteType = { name = "GFX_portrait_awl_gelon" texturefile = "gfx/leaders/AWL/Portrait_Gelon_I.dds" }
+	spriteType = { name = "GFX_portrait_awl_hamilcar" texturefile = "gfx/leaders/AWL/Portrait_Hamilcar_I.dds" }
+	spriteType = { name = "GFX_portrait_awl_alexander" texturefile = "gfx/leaders/AWL/Portrait_Alexander_I.dds" }
+	spriteType = { name = "GFX_portrait_awl_tetramnestus" texturefile = "gfx/leaders/AWL/Portrait_Tetramnestus.dds" }
 }

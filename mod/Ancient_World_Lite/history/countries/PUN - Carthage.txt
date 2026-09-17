@@ -13,8 +13,19 @@ set_technology = {
 create_country_leader = {
 	name = "Hamilcar I"
 	desc = "AWL_PUN_LEADER_DESC"
+	picture = GFX_portrait_awl_hamilcar
 	expire = "300.1.1"
 	ideology = despotism
 	traits = { }
+}
+create_corps_commander = {
+	name = "Hamilcar I"
+	gfx = GFX_portrait_awl_hamilcar
+	traits = { }
+	skill = 4
+	attack_skill = 4
+	defense_skill = 3
+	planning_skill = 4
+	logistics_skill = 3
 }
 set_oob = "PUN_274"

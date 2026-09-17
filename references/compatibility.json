@@ -1,6 +1,6 @@
 {
   "project": "Ancient World Lite",
-  "mod_version": "0.7.0",
+  "mod_version": "0.8.0",
   "target_game": "Hearts of Iron IV",
   "supported_version": "1.19.*",
   "verified_local_build": "1.19.0.0.5a1c",
@@ -34,7 +34,21 @@
       "width": 156,
       "height": 210,
       "bits_per_pixel": 32
-    }
+    },
+    "Portrait_Mardonius.dds": { "width": 156, "height": 210, "bits_per_pixel": 32 },
+    "Portrait_Artabazus.dds": { "width": 156, "height": 210, "bits_per_pixel": 32 },
+    "Portrait_Artemisia_I.dds": { "width": 156, "height": 210, "bits_per_pixel": 32 },
+    "Portrait_Aristides.dds": { "width": 156, "height": 210, "bits_per_pixel": 32 },
+    "Portrait_Xanthippus.dds": { "width": 156, "height": 210, "bits_per_pixel": 32 },
+    "Portrait_Pausanias.dds": { "width": 156, "height": 210, "bits_per_pixel": 32 },
+    "Portrait_Leotychidas_II.dds": { "width": 156, "height": 210, "bits_per_pixel": 32 },
+    "Portrait_Marcus_Fabius_Vibulanus.dds": { "width": 156, "height": 210, "bits_per_pixel": 32 },
+    "Portrait_Gnaeus_Manlius_Cincinnatus.dds": { "width": 156, "height": 210, "bits_per_pixel": 32 },
+    "Portrait_Kaeso_Fabius_Vibulanus.dds": { "width": 156, "height": 210, "bits_per_pixel": 32 },
+    "Portrait_Gelon_I.dds": { "width": 156, "height": 210, "bits_per_pixel": 32 },
+    "Portrait_Hamilcar_I.dds": { "width": 156, "height": 210, "bits_per_pixel": 32 },
+    "Portrait_Alexander_I.dds": { "width": 156, "height": 210, "bits_per_pixel": 32 },
+    "Portrait_Tetramnestus.dds": { "width": 156, "height": 210, "bits_per_pixel": 32 }
   },
   "local_only_operations": [
     "Install into the Paradox user mod directory",
