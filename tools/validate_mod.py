@@ -261,6 +261,43 @@ def main() -> int:
     expected_equipment = compatibility["expected_equipment_object_count"]
     if len(equipment_objects) != expected_equipment:
         issues.append(f"expected {expected_equipment} equipment objects, found {len(equipment_objects)}")
+    for equipment_id in equipment_objects:
+        if equipment_id not in localisation_keys:
+            issues.append(f"missing equipment localisation: {equipment_id}")
+
+    required_ui_overrides = {
+        "DEPLOYMENT_DEPLOYMENT_LABEL",
+        "DEPLOYMENT_DESIGNER",
+        "DEPLOYMENT_TEMPLATE_LABEL",
+        "REINFORCEMENT",
+        "UPGRADES",
+        "SUPPLY_TRUCKS",
+        "OPERATIONS",
+        "RAIDS",
+        "GARRISONS",
+        "DESIGNER_BASE_STATS_LABEL",
+        "DESIGNER_COMBAT_STATS_LABEL",
+        "DESIGNER_EQUIPMENT_STATS_LABEL",
+        "STAT_COMMON_MAX_ORG",
+        "STAT_ARMY_HARDNESS",
+        "STAT_ARMY_SOFT_ATTACK",
+        "STAT_ARMY_HARD_ATTACK",
+        "STAT_AIR_ATTACK",
+        "STAT_ARMY_FUEL_CAPACITY",
+        "STAT_COMMON_FUEL_CONSUMPTION",
+        "infantry_folder",
+        "armour_folder",
+        "air_techs_folder",
+        "secret_weapons_folder",
+        "PRODUCTION_MATERIALS_STEEL",
+        "PRODUCTION_PRODUCTION_LABEL",
+        "LOGISTICS_LOGISTICS_LABEL",
+        "supply_node",
+        "rail_way",
+        "TRAINS",
+    }
+    for key in sorted(required_ui_overrides - localisation_keys.keys()):
+        issues.append(f"missing ancient UI terminology override: {key}")
 
     for path in equipment_files:
         text = path.read_text(encoding="utf-8-sig")

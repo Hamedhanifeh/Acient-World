@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.6.0
+
+- Rewrote the reachable recruitment, formation-designer, production, logistics and supply terminology for 480 BCE
+- Replaced industrial labels with formations, replacements, re-equipment, workshops, military roads, supply depots and pack trains
+- Reframed land-combat statistics around cohesion, protection, missile volleys, anti-chariot attack and fieldworks
+- Added ancient fallback names for all 37 equipment definitions and common support formations
+- Renamed strategic resources to historically themed materials used by the lightweight scenario
+- Clearly marked aircraft, armored warfare and modern projects as unavailable in the ancient campaign
+
+## 0.5.0
+
+- Added dedicated artwork for all 28 focuses, 18 reachable technologies, 9 ideas and 4 decisions
+- Replaced the full 101-symbol division-template pool with lightweight ancient emblems
+- Added ancient large and on-map counters for the reachable land-unit families
+- Added deterministic icon generation and format validation
+
 ## 0.4.0
 
 - Added a lightweight 1024x512 regional map covering Europe, North Africa and the Middle East
