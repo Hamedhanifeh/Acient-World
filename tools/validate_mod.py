@@ -254,16 +254,48 @@ def main() -> int:
     for path in equipment_files:
         text = path.read_text(encoding="utf-8-sig")
         equipment_objects.extend(direct_block_keys(text))
-        if path.name in {"motorized.txt", "mechanized.txt", "artillery.txt"}:
-            for value in re.findall(r"fuel_consumption\s*=\s*([0-9.]+)", text):
-                if float(value) != 0:
-                    issues.append(f"non-zero ancient equipment fuel use in {path.name}: {value}")
+        for value in re.findall(r"fuel_consumption\s*=\s*([0-9.]+)", text):
+            if float(value) != 0:
+                issues.append(f"non-zero ancient equipment fuel use in {path.name}: {value}")
     expected_equipment = compatibility["expected_equipment_object_count"]
     if len(equipment_objects) != expected_equipment:
         issues.append(f"expected {expected_equipment} equipment objects, found {len(equipment_objects)}")
     for equipment_id in equipment_objects:
         if equipment_id not in localisation_keys:
             issues.append(f"missing equipment localisation: {equipment_id}")
+
+    ancient_equipment_expectations = {
+        "anti_air.txt": (r"air_attack\s*=\s*0(?:\.0+)?\b", "missile troops must not retain modern air attack"),
+        "mechanized.txt": (r"hardness\s*=\s*0\.0[568]\b", "war chariots must retain low ancient hardness"),
+        "awl_oared_warships.txt": (r"alias\s*=\s*destroyer\b", "oared ships need the screen-ship definition alias"),
+    }
+    for filename, (pattern, message) in ancient_equipment_expectations.items():
+        path = equipment_dir / filename
+        if not path.is_file() or not re.search(pattern, path.read_text(encoding="utf-8-sig")):
+            issues.append(message)
+
+    naval_oob_files = sorted((MOD / "history" / "units").glob("*_274_naval.txt"))
+    if len(naval_oob_files) != compatibility["expected_naval_oob_count"]:
+        issues.append(
+            f"expected {compatibility['expected_naval_oob_count']} naval OOB files, "
+            f"found {len(naval_oob_files)}"
+        )
+    naval_oob_names = {path.stem for path in naval_oob_files}
+    country_history_text = "\n".join(
+        path.read_text(encoding="utf-8-sig")
+        for path in sorted((MOD / "history" / "countries").glob("*.txt"))
+    )
+    referenced_naval_oobs = set(re.findall(r'set_naval_oob\s*=\s*"([^"]+)"', country_history_text))
+    for missing_oob in sorted(referenced_naval_oobs - naval_oob_names):
+        issues.append(f"country history refers to missing naval OOB: {missing_oob}")
+    for path in naval_oob_files:
+        text = path.read_text(encoding="utf-8-sig")
+        if "awl_" not in text or "definition = destroyer" not in text:
+            issues.append(f"naval OOB does not use ancient oared warships: {path.name}")
+
+    oared_icon = MOD / "gfx" / "interface" / "equipment" / "awl_oared_warship.dds"
+    if not oared_icon.is_file() or dds_dimensions(oared_icon) != (120, 60, 32):
+        issues.append("ancient oared-warship icon must be a 120x60 32-bit DDS")
 
     required_ui_overrides = {
         "DEPLOYMENT_DEPLOYMENT_LABEL",

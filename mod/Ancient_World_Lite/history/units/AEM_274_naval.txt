@@ -1,0 +1,14 @@
+units = {
+	fleet = {
+		name = "Royal Fleet"
+		naval_base = 253
+		task_force = {
+			name = "Aegean Expeditionary Squadron"
+			location = 253
+			ship = { name = "Royal Trireme Arta" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = AEM version_name = "Royal Trireme" } } }
+			ship = { name = "Royal Trireme Susa" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = AEM version_name = "Royal Trireme" } } }
+			ship = { name = "Royal Trireme Sardis" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = AEM version_name = "Royal Trireme" } } }
+			ship = { name = "Royal Trireme Persepolis" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = AEM version_name = "Royal Trireme" } } }
+		}
+	}
+}

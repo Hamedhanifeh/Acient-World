@@ -1,0 +1,14 @@
+units = {
+	fleet = {
+		name = "Carthaginian Fleet"
+		naval_base = 264
+		task_force = {
+			name = "Qart-Hadasht Squadron"
+			location = 264
+			ship = { name = "Tanit" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = PUN version_name = "Punic Trireme" } } }
+			ship = { name = "Baal Hammon" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = PUN version_name = "Punic Trireme" } } }
+			ship = { name = "Melqart" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = PUN version_name = "Punic Trireme" } } }
+			ship = { name = "Hamilcar" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = PUN version_name = "Punic Trireme" } } }
+		}
+	}
+}

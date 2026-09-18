@@ -1,0 +1,13 @@
+units = {
+	fleet = {
+		name = "Syracusan Fleet"
+		naval_base = 289
+		task_force = {
+			name = "Ortygia Squadron"
+			location = 289
+			ship = { name = "Arethusa" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = SRA version_name = "Syracusan Trireme" } } }
+			ship = { name = "Gelon" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = SRA version_name = "Syracusan Trireme" } } }
+			ship = { name = "Deinomenes" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = SRA version_name = "Syracusan Trireme" } } }
+		}
+	}
+}

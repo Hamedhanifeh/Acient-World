@@ -1,1 +1,77 @@
-# Ancient countries use the engine's generic AI in the lightweight release.
+# Lightweight static AI guidance for the 480 BCE scenario.  These strategies
+# are evaluated from existing game state and add no scripted daily/monthly loop.
+
+awl_ancient_force_mix = {
+	allowed = { always = yes }
+	enable = { always = yes }
+	abort = { always = no }
+
+	ai_strategy = { type = equipment_production_factor id = infantry value = 55 }
+	ai_strategy = { type = equipment_production_factor id = artillery value = 10 }
+	ai_strategy = { type = equipment_production_factor id = anti_air value = 18 }
+	ai_strategy = { type = equipment_production_factor id = anti_tank value = 12 }
+	ai_strategy = { type = equipment_production_factor id = motorized value = 12 }
+	ai_strategy = { type = equipment_production_factor id = mechanized value = -25 }
+	ai_strategy = { type = unit_ratio id = screen_ship value = 35 }
+	ai_strategy = { type = equipment_production_min_factories id = convoy value = 1 }
+	ai_strategy = { type = wanted_supply_trucks value = 45 }
+	ai_strategy = { type = ai_wanted_divisions_factor value = -20 }
+}
+
+awl_aem_historical_objectives = {
+	allowed = { original_tag = AEM }
+	enable = { always = yes }
+	abort = { always = no }
+	ai_strategy = { type = antagonize id = ATH value = 180 }
+	ai_strategy = { type = antagonize id = LAC value = 150 }
+	ai_strategy = { type = antagonize id = TBE value = 80 }
+	ai_strategy = { type = befriend id = MCD value = 80 }
+	ai_strategy = { type = protect id = ION value = 150 }
+	ai_strategy = { type = protect id = PHO value = 150 }
+	ai_strategy = { type = protect id = KMT value = 150 }
+	ai_strategy = { type = protect id = KPR value = 150 }
+}
+
+awl_hellenic_defence = {
+	allowed = {
+		OR = { original_tag = ATH original_tag = LAC original_tag = TBE }
+	}
+	enable = { always = yes }
+	abort = { always = no }
+	ai_strategy = { type = antagonize id = AEM value = 180 }
+	ai_strategy = { type = contain id = AEM value = 120 }
+	ai_strategy = { type = befriend id = ATH value = 100 }
+	ai_strategy = { type = befriend id = LAC value = 100 }
+}
+
+awl_rome_veii_rivalry = {
+	allowed = { original_tag = RME }
+	enable = { always = yes }
+	abort = { always = no }
+	ai_strategy = { type = antagonize id = ETR value = 160 }
+	ai_strategy = { type = conquer id = ETR value = 90 }
+}
+
+awl_etruscan_roman_rivalry = {
+	allowed = { original_tag = ETR }
+	enable = { always = yes }
+	abort = { always = no }
+	ai_strategy = { type = antagonize id = RME value = 150 }
+	ai_strategy = { type = contain id = RME value = 90 }
+}
+
+awl_western_mediterranean_rivalry = {
+	allowed = { original_tag = PUN }
+	enable = { always = yes }
+	abort = { always = no }
+	ai_strategy = { type = antagonize id = SRA value = 140 }
+	ai_strategy = { type = naval_invasion_focus id = SRA value = 80 }
+}
+
+awl_syracusan_defence = {
+	allowed = { original_tag = SRA }
+	enable = { always = yes }
+	abort = { always = no }
+	ai_strategy = { type = antagonize id = PUN value = 140 }
+	ai_strategy = { type = contain id = PUN value = 100 }
+}

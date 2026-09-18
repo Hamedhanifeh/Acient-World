@@ -39,3 +39,4 @@ create_navy_leader = {
 	coordination_skill = 3
 }
 set_oob = "ATH_274"
+set_naval_oob = "ATH_274_naval"

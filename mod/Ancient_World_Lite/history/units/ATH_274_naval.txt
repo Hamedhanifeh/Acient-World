@@ -1,0 +1,15 @@
+units = {
+	fleet = {
+		name = "Athenian Fleet"
+		naval_base = 292
+		task_force = {
+			name = "Piraeus Triremes"
+			location = 292
+			ship = { name = "Paralos" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = ATH version_name = "Athenian Trireme" } } }
+			ship = { name = "Salaminia" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = ATH version_name = "Athenian Trireme" } } }
+			ship = { name = "Athena" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = ATH version_name = "Athenian Trireme" } } }
+			ship = { name = "Theseus" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = ATH version_name = "Athenian Trireme" } } }
+			ship = { name = "Marathon" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = ATH version_name = "Athenian Trireme" } } }
+		}
+	}
+}

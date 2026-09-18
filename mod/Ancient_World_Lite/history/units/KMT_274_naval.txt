@@ -1,0 +1,12 @@
+units = {
+	fleet = {
+		name = "Nile Squadron"
+		naval_base = 338
+		task_force = {
+			name = "Delta Oared Ships"
+			location = 338
+			ship = { name = "Memphis" definition = destroyer equipment = { awl_penteconter = { amount = 1 owner = KMT version_name = "Nile Penteconter" } } }
+			ship = { name = "Sais" definition = destroyer equipment = { awl_penteconter = { amount = 1 owner = KMT version_name = "Nile Penteconter" } } }
+		}
+	}
+}

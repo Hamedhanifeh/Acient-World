@@ -8,6 +8,7 @@ spriteTypes = {
 	spriteType = { name = "GFX_awl_war_chariot_medium" texturefile = "gfx/interface/equipment/awl_war_chariot.dds" }
 	spriteType = { name = "GFX_awl_supply_wagons_medium" texturefile = "gfx/interface/equipment/awl_supply_wagons.dds" }
 	spriteType = { name = "GFX_awl_camp_equipment_medium" texturefile = "gfx/interface/equipment/awl_camp_equipment.dds" }
+	spriteType = { name = "GFX_awl_oared_warship_medium" texturefile = "gfx/interface/equipment/awl_oared_warship.dds" }
 	# Ancient artwork on the stable HOI4 1.19 research-grid identifiers.
 	spriteType = { name = "GFX_infantry_weapons_medium" texturefile = "gfx/interface/technologies/awl_infantry_weapons.dds" }
 	spriteType = { name = "GFX_infantry_weapons1_medium" texturefile = "gfx/interface/technologies/awl_infantry_weapons1.dds" }

@@ -1,0 +1,82 @@
+# Lightweight non-modular ancient warships.  A single screen-ship archetype
+# avoids the modern designer and keeps naval combat inexpensive to simulate.
+equipments = {
+	awl_oared_warship = {
+		year = 274
+		is_archetype = yes
+		is_buildable = no
+		active = yes
+		picture = awl_oared_warship
+		type = screen_ship
+		interface_category = interface_category_screen_ships
+		alias = destroyer
+		group_by = archetype
+		priority = 1800
+
+		lg_armor_piercing = 1
+		lg_attack = 2
+		hg_armor_piercing = 0
+		hg_attack = 0
+		torpedo_attack = 0
+		sub_attack = 0
+		anti_air_attack = 0
+		armor_value = 0
+		surface_detection = 12
+		sub_detection = 0
+		surface_visibility = 8
+		naval_speed = 18
+		naval_range = 500
+		max_strength = 16
+		reliability = 0.70
+		fuel_consumption = 0
+		build_cost_ic = 180
+		manpower = 120
+		naval_dominance_factor = 10
+		naval_weather_penalty_factor = 1
+		resources = { steel = 1 }
+	}
+
+	awl_penteconter = {
+		year = 270
+		archetype = awl_oared_warship
+		active = yes
+		priority = 1800
+		visual_level = 0
+	}
+
+	awl_trireme = {
+		year = 274
+		archetype = awl_oared_warship
+		parent = awl_penteconter
+		active = yes
+		priority = 1810
+		visual_level = 1
+		lg_armor_piercing = 2
+		lg_attack = 3.5
+		naval_speed = 20
+		naval_range = 650
+		max_strength = 20
+		reliability = 0.76
+		build_cost_ic = 220
+		manpower = 170
+		naval_dominance_factor = 14
+	}
+
+	awl_heavy_trireme = {
+		year = 277
+		archetype = awl_oared_warship
+		parent = awl_trireme
+		active = yes
+		priority = 1820
+		visual_level = 2
+		lg_armor_piercing = 3
+		lg_attack = 5
+		naval_speed = 18
+		naval_range = 700
+		max_strength = 26
+		reliability = 0.80
+		build_cost_ic = 280
+		manpower = 220
+		naval_dominance_factor = 18
+	}
+}

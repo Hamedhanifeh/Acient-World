@@ -1,0 +1,12 @@
+units = {
+	fleet = {
+		name = "Ionian Squadron"
+		naval_base = 273
+		task_force = {
+			name = "Miletus Ships"
+			location = 273
+			ship = { name = "Miletus" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = ION version_name = "Ionian Trireme" } } }
+			ship = { name = "Ephesus" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = ION version_name = "Ionian Trireme" } } }
+		}
+	}
+}

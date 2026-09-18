@@ -1,0 +1,13 @@
+units = {
+	fleet = {
+		name = "Phoenician Squadron"
+		naval_base = 321
+		task_force = {
+			name = "Sidonian Ships"
+			location = 321
+			ship = { name = "Melqart" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = PHO version_name = "Phoenician Trireme" } } }
+			ship = { name = "Astarte" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = PHO version_name = "Phoenician Trireme" } } }
+			ship = { name = "Eshmun" definition = destroyer equipment = { awl_trireme = { amount = 1 owner = PHO version_name = "Phoenician Trireme" } } }
+		}
+	}
+}

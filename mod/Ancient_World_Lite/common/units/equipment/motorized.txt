@@ -14,16 +14,16 @@ equipments = {
 		
 		interface_category = interface_category_land
 		
-		maximum_speed = 6
+		maximum_speed = 4.5
 		reliability = 0.9
 		hardness = 0
 
-		breakthrough = 1
+		breakthrough = 0
 
 		#Space taken in convoy
 		lend_lease_cost = 5
 
-		build_cost_ic = 1.5
+		build_cost_ic = 1
 		resources = {
 			steel = 1
 		}
@@ -37,9 +37,9 @@ equipments = {
 
 		archetype = motorized_equipment
 		priority = 30
-		maximum_speed = 5
+		maximum_speed = 4
 		reliability = 0.75
-		breakthrough = 0.5			
+		breakthrough = 0
 	}
 
 	motorized_equipment_1 = {
@@ -65,11 +65,11 @@ equipments = {
 		
 		interface_category = interface_category_land
 		
-		maximum_speed = 8
+		maximum_speed = 6.5
 		reliability = 0.9
 		#hardness = 0
 
-		breakthrough = 1
+		breakthrough = 0
 
 		#Space taken in convoy
 		lend_lease_cost = 2

@@ -13,9 +13,14 @@ ideas = {
 			picture = awl_ancient_logistics
 
 			modifier = {
-				army_speed_factor = -0.15
-				supply_consumption_factor = -0.10
+				army_speed_factor = -0.18
+				supply_consumption_factor = -0.15
 				production_speed_arms_factory_factor = -0.15
+				training_time_army_factor = 0.10
+				conscription_factor = 0.05
+				modifier_army_sub_unit_cavalry_attack_factor = 0.05
+				modifier_army_sub_unit_cavalry_defence_factor = -0.05
+				modifier_army_sub_unit_cavalry_speed_factor = 0.10
 			}
 		}
 

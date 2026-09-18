@@ -1,0 +1,12 @@
+units = {
+	fleet = {
+		name = "Cypriot Squadron"
+		naval_base = 302
+		task_force = {
+			name = "Salamis of Cyprus Ships"
+			location = 302
+			ship = { name = "Onesilos" definition = destroyer equipment = { awl_penteconter = { amount = 1 owner = KPR version_name = "Cypriot Penteconter" } } }
+			ship = { name = "Amathus" definition = destroyer equipment = { awl_penteconter = { amount = 1 owner = KPR version_name = "Cypriot Penteconter" } } }
+		}
+	}
+}

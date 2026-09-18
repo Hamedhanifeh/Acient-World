@@ -49,6 +49,7 @@ create_navy_leader = {
 	coordination_skill = 3
 }
 set_oob = "AEM_274"
+set_naval_oob = "AEM_274_naval"
 set_autonomy = { target = ION autonomous_state = autonomy_puppet }
 set_autonomy = { target = PHO autonomous_state = autonomy_puppet }
 set_autonomy = { target = KMT autonomous_state = autonomy_puppet }

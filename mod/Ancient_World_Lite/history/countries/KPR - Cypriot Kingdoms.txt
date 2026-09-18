@@ -18,3 +18,4 @@ create_country_leader = {
 	traits = { }
 }
 set_oob = "KPR_274"
+set_naval_oob = "KPR_274_naval"

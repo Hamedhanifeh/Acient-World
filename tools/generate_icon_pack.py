@@ -362,12 +362,22 @@ def generate_unit_icons() -> None:
         save_dds(framed_unit_icon((60, 12), motif), small / f"onmap_unit_{name}_icon.dds")
 
 
+def generate_equipment_icons() -> None:
+    # Wide equipment card used by the production and logistics screens.
+    image, draw = canvas((120, 60))
+    rectangle(draw, (2, 2, 118, 58), DARK, GOLD, 2, 5)
+    rectangle(draw, (7, 7, 113, 53), BLUE, BRONZE, 1, 4)
+    symbol(draw, (16, 7, 104, 55), "ship", LIGHT_GOLD, CRIMSON)
+    save_dds(downsample(image, (120, 60)), MOD / "gfx/interface/equipment/awl_oared_warship.dds")
+
+
 def main() -> None:
     generate_medallions()
     generate_focus_gfx()
     generate_template_symbols()
     generate_unit_icons()
-    count = len(FOCUS_ICONS) + len(TECH_ICONS) + len(IDEA_ICONS) + len(DECISION_ICONS) + 202 + 21
+    generate_equipment_icons()
+    count = len(FOCUS_ICONS) + len(TECH_ICONS) + len(IDEA_ICONS) + len(DECISION_ICONS) + 202 + 22
     print(f"AWL_ICON_PACK=PASS assets={count}")
 
 
